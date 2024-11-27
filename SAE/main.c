@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include "fonctions.h"
-#define chemin "annuaire.csv"
+#define chemin "annuaire_exemple.csv"
 
 int main(){
     FILE * annuaire = fopen(chemin, "w+");
