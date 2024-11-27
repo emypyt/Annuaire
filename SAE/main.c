@@ -1,8 +1,11 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include "fonctions.h"
+#define chemin "annuaire.csv"
 
-int main()
-{
-    printf("Hello world!\n");
+int main(){
+    FILE * annuaire = fopen(chemin, "w+");
+    if (annuaire == NULL ){
+        printf("Echec ouverture fichier \n");
+    }
     return 0;
 }
