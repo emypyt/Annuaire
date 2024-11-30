@@ -16,12 +16,25 @@ int main(){
         printf("%c ", fgetc(annuaire)) ;
     fclose(annuaire) ;*/
 
-
+    /*
     fgets(ligne, 100, annuaire) ;
     printf("en-tete : %s", ligne) ; //affiche ligne par ligne
     do {
         if( fgets(ligne, 100, annuaire))
             printf("%s",ligne) ;
-    } while ( ! feof(annuaire)) ;
+    } while ( ! feof(annuaire)) ;*/
+
+    //les deux fonctions fonctionnent quand elles sont executees independamment mais pas ensemble
+    char prenom[100];
+    extrait_prenom(annuaire, prenom);
+    printf("prenom : %s\n", prenom);
+
+
+    char nom[100];
+    extrait_nom(annuaire, nom);
+    printf("nom : %s\n", nom);
+
+    fclose(annuaire);
+
     return EXIT_SUCCESS;
 }
