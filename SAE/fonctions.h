@@ -6,14 +6,14 @@
  */
 
 typedef struct{
-    char prenom;
-    char nom;
-    char ville;
-    int cp;
-    char telephone;
-    char adresse_mel;
-    char profession;
-    char date_naissance;
+    char prenom[50];
+    char nom[50];
+    char ville[50];
+    char cp[50];
+    char telephone[50];
+    char adresse_mel[50];
+    char profession[50];
+    char date_naissance[50];
 } CLIENT;
 
 
