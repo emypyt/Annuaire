@@ -15,61 +15,65 @@ int main(){
     // extrait_donnees(annuaire, tab);
     // printf("%s", tab[16].date_naissance);
 
-    int ind = 0;
-    char carac;
-    carac = fgetc(annuaire);
-    while(carac != '\n'){
-            ind++;
-            carac = fgetc(annuaire);
-    }
+//    int ind = 0;
+//    char carac;
+//    carac = fgetc(annuaire);
+//    while(carac != '\n'){
+//            ind++;
+//            carac = fgetc(annuaire);
+//    }
+//    rewind()
 
-    printf("Entrez un prenom : ");
+    printf("Vous avez choisi d'enregistrer un nouveau client, saisissez un champ puis appuyez sur la touche Entree afin de passer au champ d'apres. \nEntrez un prenom : ");
     char nv_prenom[50];
-    //scanf("%s", &nv_prenom);
-    fgets(nv_prenom, 50, stdin);
+    fgets(nv_prenom, 50, stdin); // on utilise fgets et pas scanf car scanf gere mal les espaces
+    retrait_retour_ligne(nv_prenom);
     //tab[ind].prenom = nv_prenom;
 
     printf("Entrez un nom : ");
     char nv_nom[50];
-    //scanf("%s", &nv_nom);
     fgets(nv_nom, 50, stdin);
+    retrait_retour_ligne(nv_nom);
     //tab[ind].nom = nv_nom;
 
     printf("Entrez une ville : ");
     char nv_ville[50];
-    //scanf("%s", &nv_ville);
     fgets(nv_ville, 50, stdin);
+    retrait_retour_ligne(nv_ville);
     //tab[ind].ville = nv_ville;
 
     printf("Entrez un code postal : ");
     char nv_cp[50];
-    //scanf("%s", &nv_cp);
     fgets(nv_cp, 50, stdin);
+    retrait_retour_ligne(nv_cp);
     //tab[ind].cp = nv_cp;
 
     printf("Entrez un numero de telephone : ");
     char nv_tel[50];
-    //scanf("%s", &nv_tel);
     fgets(nv_tel, 50, stdin);
+    retrait_retour_ligne(nv_tel);
     //tab[ind].telephone = nv_tel;
 
     printf("Entrez une adresse mail : ");
     char nv_mail[50];
     //scanf("%s", &nv_mail);
     fgets(nv_mail, 50, stdin);
+    retrait_retour_ligne(nv_mail);
     //tab[ind].adresse_mel = nv_mail;
 
     printf("Entrez une profession : ");
     char nv_profession[50];
-    //scanf("%s", &nv_profession);
     fgets(nv_profession, 50, stdin);
+    retrait_retour_ligne(nv_profession);
     //tab[ind].profession = nv_profession;
 
     printf("Entrez une date de naissance : ");
     char nv_naissance[50];
-    //scanf("%s", &nv_naissance);
     fgets(nv_naissance, 50, stdin);
+    retrait_retour_ligne(nv_naissance);
+    //on n'enleve pas le retour a la ligne ici car sinon ca ne revient pas a la ligne pour la saisie du client d'apres
     //tab[ind].date_naissance = nv_naissance;
+    ajout_retour_ligne(nv_naissance);
 
     fprintf(annuaire, "%s,%s,%s %s,%s,%s,%s,%s", nv_prenom, nv_nom, nv_ville, nv_cp, nv_tel, nv_mail, nv_profession, nv_naissance);
 

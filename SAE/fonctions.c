@@ -180,3 +180,17 @@ void ajout_client(FILE* annuaire){
 
     fprintf(annuaire, "%s,%s,%s %s,%s,%s,%s,%s", nv_prenom, nv_nom, nv_ville, nv_cp, nv_tel, nv_mail, nv_profession, nv_naissance);
 }
+
+void retrait_retour_ligne(char* chaine){ //pq on met char* et pas juste char?
+    int taille = strlen(chaine);
+    if(taille > 0 && chaine[taille-1] == '\n'){ // on met taille>0 pour éviter les pb si la chaine est vide (car on ne peut pas accéder à chaine[-1]
+        chaine[taille - 1] = '\0'; // on supprime le \n
+    }
+}
+
+void ajout_retour_ligne(char* chaine){ //pq on met char* et pas juste char?
+    int taille = strlen(chaine);
+    if(taille > 0 && chaine[taille-1] != '\n'){
+        chaine[taille - 1] = '\n'; // on ajoute le \n
+    }
+}
