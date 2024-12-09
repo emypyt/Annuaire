@@ -30,4 +30,18 @@ void extrait_prenom(FILE* annuaire, char* nom) ; //ne marche que pour la premièr
  *
  */
 void extrait_nom(FILE* annuaire, char* nom) ; //ne marche que pour la première ligne
+
+/**
+ * @param[in] : annuaire : FILE*
+ *                   tab : CLIENT
+ * @post : extrait chaque donnée et les mets dans un tableau d'éléments de type CLIENT
+ */
+void extrait_donnees(FILE* annuaire, CLIENT tab[5000]) ;
+
+/**
+ * @param[in] : annuaire : FILE*
+ *                   tab : CLIENT
+ * @post : ajoute un nouveau client
+ */
+void ajout_client(FILE* annuaire) ;
 #endif // FONCTIONS_H_INCLUDED

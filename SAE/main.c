@@ -4,137 +4,75 @@
 #define chemin "annuaire_exemple.csv"
 
 int main(){
-    char ligne[100];
-    FILE * annuaire = fopen(chemin, "r+"); //on doit mettre r+ et pas w+ car d'apres le cours, si le fichier existe son contenu est efface, sinon il est cree
+    //CLIENT tab[5001];
+    FILE * annuaire = fopen(chemin, "a+"); //on doit mettre r+ et pas w+ car d'apres le cours, si le fichier existe son contenu est efface, sinon il est cree
     if (annuaire == NULL ){
         printf("Echec ouverture fichier \n");
         perror("fopen");
         exit(EXIT_FAILURE);
     }
-    /*
-    for (int i=0 ; i<600 ; i++) //affiche lettre par lettre le contenu de annuaire
-        printf("%c ", fgetc(annuaire)) ;
-    fclose(annuaire) ;*/
+    //fprintf(annuaire, "text");
+    // extrait_donnees(annuaire, tab);
+    // printf("%s", tab[16].date_naissance);
 
-    /*
-    fgets(ligne, 100, annuaire) ;
-    printf("en-tete : %s", ligne) ; //affiche ligne par ligne
-    do {
-        if( fgets(ligne, 100, annuaire))
-            printf("%s",ligne) ;
-    } while ( ! feof(annuaire)) ;*/
-
-    //les deux fonctions fonctionnent quand elles sont executees independamment mais pas ensemble
-    CLIENT tab[5000];
-    /*
-    int i=0;
-    do{
-        extrait_prenom(annuaire, tab[i].prenom);
-        extrait_nom(annuaire, tab[i].nom);
-        printf("prenom : %s\n", tab[i].prenom);
-        printf("nom : %s\n", tab[i].nom);
-        i++;
-    } while(! feof(annuaire));*/
-    int j = 0;
-    int i = 0;
-    char carac = fgetc(annuaire);
-    while (carac != EOF){
-        char ville_cp[50] = ""; //on met une chaine vide sinon elle ne se réinitialise pas au tour d'apres
-        while(carac != ','){
-            tab[j].prenom[i] = carac;
-            i++;
+    int ind = 0;
+    char carac;
+    carac = fgetc(annuaire);
+    while(carac != '\n'){
+            ind++;
             carac = fgetc(annuaire);
-       }
-        i=0;
-        carac = fgetc(annuaire);
-        while(carac != ','){
-            tab[j].nom[i] = carac;
-            i++;
-            carac = fgetc(annuaire);
-
-        }
-        i = 0;
-        carac = fgetc(annuaire);
-        while(carac != ','){
-            ville_cp[i] = carac;
-            i++;
-            carac = fgetc(annuaire);
-
-        }
-//        i = 0;
-//        carac = fgetc(annuaire);
-//        while(carac != ','){
-//            tab[j].cp[i] = carac;
-//            i++;
-//            carac = fgetc(annuaire);
-//
-//        }
-        i = 0;
-        carac = fgetc(annuaire);
-        while(carac != ','){
-            tab[j].telephone[i] = carac;
-            i++;
-            carac = fgetc(annuaire);
-
-        }
-        i = 0;
-        carac = fgetc(annuaire);
-        while(carac != ','){
-            tab[j].adresse_mel[i] = carac;
-            i++;
-            carac = fgetc(annuaire);
-
-        }
-        i = 0;
-        carac = fgetc(annuaire);
-        while(carac != ','){
-            tab[j].profession[i] = carac;
-            i++;
-            carac = fgetc(annuaire);
-
-        }
-        i = 0;
-        carac = fgetc(annuaire);
-        while(carac != '\n'){
-            tab[j].date_naissance[i] = carac;
-            i++;
-            carac = fgetc(annuaire);
-
-        }
-        if(strlen(ville_cp) > 0){
-            int ind_var = 0;
-            int ind_struct = 0;
-            while(ville_cp[ind_var] != ' '){
-                tab[j].ville[ind_struct] = ville_cp[ind_var];
-                ind_var++;
-                ind_struct++;
-            }
-            ind_struct = 0;
-            ind_var++; //on exclut l'espace
-            while(ville_cp[ind_var] != '\0'){
-                tab[j].cp[ind_struct] = ville_cp[ind_var];
-                ind_var++;
-                ind_struct++;
-            }
-        }
-        i = 0;
-        carac = fgetc(annuaire);
-
-        printf("prenom : %s\n", tab[j].prenom);
-        printf("nom : %s\n", tab[j].nom);
-        printf("ville : %s\n", tab[j].ville);
-        printf("cp : %s\n", tab[j].cp);
-        printf("telephone : %s\n", tab[j].telephone);
-        printf("adresse mel : %s\n", tab[j].adresse_mel);
-        printf("profession : %s\n", tab[j].profession);
-        printf("date naissance : %s\n", tab[j].date_naissance);
-        printf("\n");
-        j++;
     }
 
+    printf("Entrez un prenom : ");
+    char nv_prenom[50];
+    //scanf("%s", &nv_prenom);
+    fgets(nv_prenom, 50, stdin);
+    //tab[ind].prenom = nv_prenom;
 
+    printf("Entrez un nom : ");
+    char nv_nom[50];
+    //scanf("%s", &nv_nom);
+    fgets(nv_nom, 50, stdin);
+    //tab[ind].nom = nv_nom;
+
+    printf("Entrez une ville : ");
+    char nv_ville[50];
+    //scanf("%s", &nv_ville);
+    fgets(nv_ville, 50, stdin);
+    //tab[ind].ville = nv_ville;
+
+    printf("Entrez un code postal : ");
+    char nv_cp[50];
+    //scanf("%s", &nv_cp);
+    fgets(nv_cp, 50, stdin);
+    //tab[ind].cp = nv_cp;
+
+    printf("Entrez un numero de telephone : ");
+    char nv_tel[50];
+    //scanf("%s", &nv_tel);
+    fgets(nv_tel, 50, stdin);
+    //tab[ind].telephone = nv_tel;
+
+    printf("Entrez une adresse mail : ");
+    char nv_mail[50];
+    //scanf("%s", &nv_mail);
+    fgets(nv_mail, 50, stdin);
+    //tab[ind].adresse_mel = nv_mail;
+
+    printf("Entrez une profession : ");
+    char nv_profession[50];
+    //scanf("%s", &nv_profession);
+    fgets(nv_profession, 50, stdin);
+    //tab[ind].profession = nv_profession;
+
+    printf("Entrez une date de naissance : ");
+    char nv_naissance[50];
+    //scanf("%s", &nv_naissance);
+    fgets(nv_naissance, 50, stdin);
+    //tab[ind].date_naissance = nv_naissance;
+
+    fprintf(annuaire, "%s,%s,%s %s,%s,%s,%s,%s", nv_prenom, nv_nom, nv_ville, nv_cp, nv_tel, nv_mail, nv_profession, nv_naissance);
 
     fclose(annuaire);
-
     return EXIT_SUCCESS;
 }

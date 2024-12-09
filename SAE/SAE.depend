@@ -10,3 +10,15 @@
 	<stdlib.h>
 	"fonctions.h"
 
+1733731770 source:w:\sae-dev\sae\fonctions.c
+	<stdio.h>
+	<string.h>
+	"fonctions.h"
+
+1733731453 w:\sae-dev\sae\fonctions.h
+
+1733733498 source:w:\sae-dev\sae\main.c
+	<stdio.h>
+	<stdlib.h>
+	"fonctions.h"
+
