@@ -23,3 +23,21 @@
 	<stdlib.h>
 	"fonctions.h"
 
+1733846285 source:c:\users\elève\sae-dev\sae\fonctions.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"fonctions.h"
+
+1733846028 c:\users\elève\sae-dev\sae\fonctions.h
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"fonctions.h"
+
+1733846426 source:c:\users\elève\sae-dev\sae\main.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"fonctions.h"
+
