@@ -86,7 +86,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         if(strlen(ville_cp) > 0){
             int ind_var = 0;
             int ind_struct = 0;
-            while(ville_cp[ind_var] != ' '){
+            while(ville_cp[ind_var] != ' ' && (ville_cp[ind_var+1]<48 || ville_cp[ind_var+1]>57)){
                 tab[j].ville[ind_struct] = ville_cp[ind_var];
                 ind_var++;
                 ind_struct++;
@@ -217,3 +217,31 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
         }
     }
 }
+
+// filtres
+// est-ce que le critère est soit la première lettre du champ, soit le champ complet ou ça peut être un morceau ?
+// si c'est un morceau (le + compliqué), parcourir le critère et regarder si la lettre est dans le tableau, utilisation de strchr
+/*
+char filtre[20],critere[50];
+printf("Choisissez votre filtre entre le nom, le prenom, la profession, le code postal et l'age : ");
+fgets(filtre,20,stdin);
+retrait_retour_ligne(filtre);
+if (strcmp(filtre,"nom")==0){
+    printf("Entrez le critere : ");
+    fgets(critere,50,stdin);
+    retrait_retour_ligne(critere);
+    for(int i=0;i<taille_tab;i++){
+        if(strcmp(critere,tab[i].nom)==0){
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
+        }
+    }
+}
+*/

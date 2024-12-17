@@ -29,7 +29,16 @@ int main(){
     ajout_client(annuaire,tab);
     printf("%s",tab[5000].prenom);
     */
+    /* test affichage nom_prenom_tel_mail
     affichage_nom_prenom_tel_mail(annuaire,tab);
+    */
+    char filtre[20];
+    printf("Choisissez votre filtre entre le nom, le prenom, la profession, le code postal et l'age : ");
+    fgets(filtre,20,stdin);
+    //retrait_retour_ligne(filtre);
+    if (strcmp(filtre,"nom")==0){
+        printf("test reussi");
+    }
     fclose(annuaire);
     return EXIT_SUCCESS;
 }
