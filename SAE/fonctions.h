@@ -24,38 +24,29 @@ typedef struct{
 
 
 /**
- * @param[in] : annuaire_exemple.csv, prenom : annuaire et chaine qui contiendra le prenom
- * @post : renvoie le prenom d'un client
- *
- */
-void extrait_prenom(FILE* annuaire, char* nom) ; //ne marche que pour la première ligne
-
-/**
- * @param[in] : annuaire_exemple.csv, nom : annuaire et chaine qui contiendra le nom
- * @post : renvoie le nom d'un client
- *
- */
-void extrait_nom(FILE* annuaire, char* nom) ; //ne marche que pour la première ligne
-
-/**
  * @param[in] : annuaire : FILE*
  *                   tab : CLIENT
  * @post : extrait chaque donnée et les mets dans un tableau d'éléments de type CLIENT
  */
-void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]) ;
+void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]) ; //emy
 
 /**
  * @param[in] : annuaire : FILE*
  *                   tab : CLIENT
  * @post : ajoute un nouveau client
  */
-void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]) ;
+void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]) ; //emy et selena
 
 /**
  * @param[in] : annuaire : FILE*
  *                   tab : CLIENT
  * @post : recherche et affiche les donnees d'un client a partir de son nom, son prenom, son numero de telephone ou son adresse mail
  */
-void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]);
+void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]); //selena
+
+void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]); //emy
+
+void retrait_retour_ligne(char* chaine);
+void ajout_retour_ligne(char* chaine);
 
 #endif // FONCTIONS_H_INCLUDED

@@ -5,31 +5,7 @@
 #define chemin "annuaire_exemple.csv"
 #define taille_tab 5001
 
-/* A supprimer ?
-void extrait_prenom(FILE* annuaire, char* prenom){
-    int i = 0;
-    char carac = fgetc(annuaire);
-    while (carac != ',' && carac != EOF){
-        prenom[i] = carac;
-        i++;
-        carac = fgetc(annuaire);
-    }
-}
 
-void extrait_nom(FILE* annuaire, char* nom){
-    int i = 0;
-    char carac = fgetc(annuaire);
-    while (carac != ',' && carac != EOF){
-        carac = fgetc(annuaire);
-    }
-    carac = fgetc(annuaire);
-    while (carac != ',' && carac != EOF){
-        nom[i] = carac;
-        i++;
-        carac = fgetc(annuaire);
-    }
-}
-*/
 void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
     int j = 0;
     int i = 0;
@@ -86,7 +62,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         if(strlen(ville_cp) > 0){
             int ind_var = 0;
             int ind_struct = 0;
-            while(ville_cp[ind_var] != ' ' && (ville_cp[ind_var+1]<48 || ville_cp[ind_var+1]>57)){
+            while(ville_cp[ind_var] != ' '){
                 tab[j].ville[ind_struct] = ville_cp[ind_var];
                 ind_var++;
                 ind_struct++;
@@ -101,7 +77,9 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         }
         i = 0;
         carac = fgetc(annuaire);
-        /* Je fais des tests, la mise en commentaire est temporaire
+        //  && (ville_cp[ind_var+1]<48 && ville_cp[ind_var+1]>57)
+        // Je fais des tests, la mise en commentaire est temporaire
+
         printf("%d", j);
         printf("prenom : %s\n", tab[j].prenom);
         printf("nom : %s\n", tab[j].nom);
@@ -111,7 +89,8 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         printf("adresse mel : %s\n", tab[j].adresse_mel);
         printf("profession : %s\n", tab[j].profession);
         printf("date naissance : %s\n", tab[j].date_naissance);
-        printf("\n");*/
+        printf("\n");
+
         j++;
     }
 }
@@ -245,3 +224,27 @@ if (strcmp(filtre,"nom")==0){
     }
 }
 */
+
+void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){
+    extrait_donnees(annuaire, tab);
+    int compteur = 0;
+    for(int i = 0; i<taille_tab; i++){
+        if (strlen(tab[i].prenom) == 0 || strlen(tab[i].nom) == 0 || strlen(tab[i].ville) == 0 ||
+            strlen(tab[i].cp) == 0 || strlen(tab[i].telephone) == 0 || strlen(tab[i].adresse_mel) == 0 ||
+            strlen(tab[i].profession) == 0 || strlen(tab[i].date_naissance) == 0) {
+
+            compteur++;
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
+        }
+    }
+
+    printf("nombre de clients pour lesquels les donnees sont manquantes : %d", compteur);
+}
