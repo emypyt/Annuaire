@@ -79,7 +79,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         carac = fgetc(annuaire);
         //  && (ville_cp[ind_var+1]<48 && ville_cp[ind_var+1]>57)
         // Je fais des tests, la mise en commentaire est temporaire
-
+        /*
         printf("%d", j);
         printf("prenom : %s\n", tab[j].prenom);
         printf("nom : %s\n", tab[j].nom);
@@ -89,7 +89,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         printf("adresse mel : %s\n", tab[j].adresse_mel);
         printf("profession : %s\n", tab[j].profession);
         printf("date naissance : %s\n", tab[j].date_naissance);
-        printf("\n");
+        printf("\n");*/
 
         j++;
     }
@@ -164,35 +164,39 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
 }
 
 void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
-    char nom[50],prenom[50],tel_mail[50];
+    char nom[50],prenom[50],tel[50],mail[50];
     extrait_donnees(annuaire,tab);
-    printf("Entrez le prenom d'un client : ");
+
+    printf("Entrez le numero de telephone d'un client : ");
+    fgets(tel, 50, stdin);
+    retrait_retour_ligne(tel);
+
+    printf("Entrez le prenom d'un client si vous le souhaitez : ");
     fgets(prenom, 50, stdin);
     retrait_retour_ligne(prenom);
 
-    printf("Entrez le nom d'un client : ");
+    printf("Entrez le nom d'un client si vous le souhaitez : ");
     fgets(nom, 50, stdin);
     retrait_retour_ligne(nom);
 
-    printf("Entrez le telephone ou l'adresse mail d'un client : ");
-    fgets(tel_mail, 50, stdin);
-    retrait_retour_ligne(tel_mail);
+    printf("Entrez l'adresse mail d'un client si vous le souhaitez : ");
+    fgets(mail, 50, stdin);
+    retrait_retour_ligne(mail);
 
     for(int i=0;i<taille_tab;i++){
-        if (strcmp(nom,tab[i].nom)==0){
-            if(strcmp(prenom,tab[i].prenom)==0){
-                if(strcmp(tel_mail,tab[i].telephone)==0 || strcmp(tel_mail,tab[i].adresse_mel)==0){
-                    printf("prenom : %s\n", tab[i].prenom);
-                    printf("nom : %s\n", tab[i].nom);
-                    printf("ville : %s\n", tab[i].ville);
-                    printf("cp : %s\n", tab[i].cp);
-                    printf("telephone : %s\n", tab[i].telephone);
-                    printf("adresse mel : %s\n", tab[i].adresse_mel);
-                    printf("profession : %s\n", tab[i].profession);
-                    printf("date naissance : %s\n", tab[i].date_naissance);
-                    printf("\n");
-                }
-            }
+        if(strcmp(tel,tab[i].telephone)==0 && (strcmp(prenom,"")==0 || strcmp(prenom,tab[i].prenom)==0) && (strcmp(nom,"")==0 || strcmp(nom,tab[i].nom)==0)&& (strcmp(mail,"")==0 || strcmp(mail,tab[i].adresse_mel)==0)){
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
+        }
+        else if(strcmp(tel,tab[i].telephone)==0 && (strcmp(prenom,tab[i].prenom)!=0 || strcmp(nom,tab[i].nom)!=0 || strcmp(mail,tab[i].adresse_mel)!=0)){
+            printf("Les informations saisies ne correspondent pas a une personne.");
         }
     }
 }

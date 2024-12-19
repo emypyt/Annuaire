@@ -14,7 +14,7 @@ int main(){
         exit(EXIT_FAILURE);
     }
     //affiche_manquants(annuaire, tab);
-    extrait_donnees(annuaire, tab);
+    //extrait_donnees(annuaire, tab);
     // printf("%s", tab[16].date_naissance);
 
 //    int ind = 0;
