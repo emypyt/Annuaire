@@ -16,7 +16,8 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
             tab[j].prenom[i] = carac;
             i++;
             carac = fgetc(annuaire);
-       }
+        }
+        tab[j].prenom[i] = '\0';
         i=0;
         carac = fgetc(annuaire);
         while(carac != ','){
@@ -24,6 +25,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
             i++;
             carac = fgetc(annuaire);
         }
+        tab[j].nom[i] = '\0';
         i = 0;
         carac = fgetc(annuaire);
         while(carac != ','){
@@ -31,6 +33,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
             i++;
             carac = fgetc(annuaire);
         }
+        ville_cp[i] = '\0';
         i = 0;
         carac = fgetc(annuaire);
         while(carac != ','){
@@ -38,6 +41,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
             i++;
             carac = fgetc(annuaire);
         }
+        tab[j].telephone[i] = '\0';
         i = 0;
         carac = fgetc(annuaire);
         while(carac != ','){
@@ -45,6 +49,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
             i++;
             carac = fgetc(annuaire);
         }
+        tab[j].adresse_mel[i] = '\0';
         i = 0;
         carac = fgetc(annuaire);
         while(carac != ','){
@@ -52,6 +57,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
             i++;
             carac = fgetc(annuaire);
         }
+        tab[j].profession[i] = '\0';
         i = 0;
         carac = fgetc(annuaire);
         while(carac != '\n'){
@@ -59,27 +65,37 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
             i++;
             carac = fgetc(annuaire);
         }
+        tab[j].date_naissance[i] = '\0';
         if(strlen(ville_cp) > 0){
-            int ind_var = 0;
-            int ind_struct = 0;
-            while(ville_cp[ind_var] != ' '){
+            int ind_var = 0; //indice de ville_cp
+            int ind_struct = 0; //indice de ville
+            while(ville_cp[ind_var] != '\0' && !(ville_cp[ind_var] == ' ' && (ville_cp[ind_var + 1] >= 48 && ville_cp[ind_var + 1] <= 57))){ // si ce n'est pas un espace et que le caractere d'apres n'est pas un chiffre
                 tab[j].ville[ind_struct] = ville_cp[ind_var];
                 ind_var++;
                 ind_struct++;
             }
-            ind_struct = 0;
-            ind_var++; //on exclut l'espace
-            while(ville_cp[ind_var] != '\0'){
-                tab[j].cp[ind_struct] = ville_cp[ind_var];
-                ind_var++;
-                ind_struct++;
+            tab[j].ville[ind_struct] = '\0';
+
+            if(ville_cp[ind_var] == ' ' && ville_cp[ind_var + 1] >= 48 && ville_cp[ind_var + 1] <= 57){
+                ind_struct = 0;
+                ind_var++; //on exclut l'espace
+                while(ville_cp[ind_var] != '\0'){
+                    tab[j].cp[ind_struct] = ville_cp[ind_var];
+                    ind_var++;
+                    ind_struct++;
+                }
+                tab[j].cp[ind_struct] = '\0';
             }
+            else{
+                tab[j].cp[0] = '\0';
+            }
+
         }
         i = 0;
         carac = fgetc(annuaire);
         //  && (ville_cp[ind_var+1]<48 && ville_cp[ind_var+1]>57)
         // Je fais des tests, la mise en commentaire est temporaire
-        /*
+
         printf("%d", j);
         printf("prenom : %s\n", tab[j].prenom);
         printf("nom : %s\n", tab[j].nom);
@@ -89,7 +105,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         printf("adresse mel : %s\n", tab[j].adresse_mel);
         printf("profession : %s\n", tab[j].profession);
         printf("date naissance : %s\n", tab[j].date_naissance);
-        printf("\n");*/
+        printf("\n");
 
         j++;
     }
@@ -163,6 +179,9 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
     fprintf(annuaire, "%s,%s,%s %s,%s,%s,%s,%s", nv_prenom, nv_nom, nv_ville, nv_cp, nv_tel, nv_mail, nv_profession, nv_naissance);
 }
 
+void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
+
+}
 void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
     char nom[50],prenom[50],tel[50],mail[50];
     extrait_donnees(annuaire,tab);
@@ -229,7 +248,7 @@ if (strcmp(filtre,"nom")==0){
 }
 */
 
-void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){
+void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){ //affiche une personne bizarre à la fin
     extrait_donnees(annuaire, tab);
     int compteur = 0;
     for(int i = 0; i<taille_tab; i++){
