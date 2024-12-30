@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 #include "fonctions.h"
+
 #define chemin "annuaire_exemple.csv"
-#define taille_tab 5001
+#define taille_tab 5000
 
 int main(){
     CLIENT tab[taille_tab];
@@ -14,6 +16,7 @@ int main(){
         exit(EXIT_FAILURE);
     }
     // affiche_manquants(annuaire, tab);
+    // affichage_client(annuaire, tab);
     // extrait_donnees(annuaire, tab);
     // printf("%s", tab[16].date_naissance);
 

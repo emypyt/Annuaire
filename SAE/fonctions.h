@@ -1,11 +1,14 @@
 #ifndef FONCTIONS_H_INCLUDED
 #define FONCTIONS_H_INCLUDED
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 #include "fonctions.h"
+
 #define chemin "annuaire_exemple.csv"
-#define taille_tab 5001
+#define taille_tab 5000
 
 /**
  * @file fonctions.h
@@ -26,7 +29,7 @@ typedef struct{
 /**
  * @param[in] : annuaire : FILE*
  *                   tab : CLIENT
- * @post : extrait chaque donnée et les mets dans un tableau d'éléments de type CLIENT
+ * @post : extrait chaque donnée et les mets dans un tableau d'elements de type CLIENT
  */
 void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]) ; //emy
 
@@ -55,6 +58,44 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]) ; //emy et selena
  * @post : supprime un client
  */
 void suppression_client(FILE* annuaire,CLIENT tab[taille_tab]) ; //emy
+
+/**
+ * @param[in] : tab : CLIENT
+ * @post : trie tous les clients de tab dans l'ordre alphabetique des noms, en placant les clients n'ayant pas de nom en tete de liste
+ */
+void tri_selection_nom(CLIENT tab[taille_tab]); //emy
+
+/**
+ * @param[in] : tab : CLIENT
+ * @post : trie tous les clients de tab dans l'ordre croissant des codes postaux, en placant les clients n'ayant pas de code postal en tete de liste
+ */
+void tri_selection_cp(CLIENT tab[taille_tab]); //emy
+
+/**
+ * @param[in] : tab : CLIENT
+ * @post : trie tous les clients de tab dans l'ordre alphabetique des professions, en placant les clients n'ayant pas de profession en tete de liste
+ */
+void tri_selection_profession(CLIENT tab[taille_tab]); //emy
+
+/**
+ * @param[in] : tab : CLIENT
+ * @post : trie tous les clients de tab dans l'ordre croissant des ages, en placant les clients n'ayant pas de date de naissance en tete de liste
+ */
+void tri_selection_naissance(CLIENT tab[taille_tab]); //emy
+
+/**
+ * @param[in] : date : char*
+ * @param[out] : int
+ * @post : convertit une date du format JJ/MM/AAAA au format AAAAMMJJ puis la renvoie
+ */
+int convertir_date(char* date); //emy
+
+/**
+ * @param[in] : annuaire : FILE*
+ *                   tab : CLIENT
+ * @post : affiche la liste des donnees de tous les clients avec la possibilite de trier cette liste sur le nom, le code postal, la profession et la date de naissance
+ */
+void affichage_client(FILE* annuaire,CLIENT tab[taille_tab]); //emy
 
 /**
  * @param[in] : annuaire : FILE*

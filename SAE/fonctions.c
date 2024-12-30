@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 #include "fonctions.h"
+
 #define chemin "annuaire_exemple.csv"
-#define taille_tab 5001
+#define taille_tab 5000
 
 
 void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
@@ -96,6 +98,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         //  && (ville_cp[ind_var+1]<48 && ville_cp[ind_var+1]>57)
         // Je fais des tests, la mise en commentaire est temporaire
 
+        /*
         printf("%d", j);
         printf("prenom : %s\n", tab[j].prenom);
         printf("nom : %s\n", tab[j].nom);
@@ -105,7 +108,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         printf("adresse mel : %s\n", tab[j].adresse_mel);
         printf("profession : %s\n", tab[j].profession);
         printf("date naissance : %s\n", tab[j].date_naissance);
-        printf("\n");
+        printf("\n");*/
 
         j++;
     }
@@ -136,7 +139,7 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
     char nv_nom[50];
     fgets(nv_nom, 50, stdin);
     retrait_retour_ligne(nv_nom);
-    strcpy(tab[5000].nom,nv_nom);
+    strcpy(tab[5000].nom,nv_nom); // mais si on met 5000 ca va pas aller si on ajoute 3 personnes par exemple
 
     printf("Entrez une ville : ");
     char nv_ville[50];
@@ -182,6 +185,154 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
 void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
 
 }
+
+void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
+    extrait_donnees(annuaire,tab);
+    int numero;
+    printf("Vous avez choisi d'afficher la liste des donnees de tous les clients.\n");
+    printf("0. Pas de tri\n");
+    // les clients pour lesquels le champ n'est pas renseigne sont places en tete de liste
+    printf("1. Tri sur le nom, dans l'ordre alphabetique\n");
+    printf("2. Tri sur le code postal, dans l'ordre croissant\n");
+    printf("3. Tri sur la profession, dans l'ordre alphabetique\n");
+    printf("4. Tri sur la date de naissance, du plus jeune au plus age\n");
+    printf("Saisissez le numero correspondant au tri : ");
+    scanf("%d", &numero);
+    if(numero == 0 || numero == 1 || numero == 2 || numero == 3 || numero == 4){ // si le numero correspond a un tri
+        if(numero == 1){ // si c'est le tri 1
+            printf("Les clients n'ayant pas de nom de famille sont affiches en premier.");
+            tri_selection_nom(tab);
+        }
+        else if(numero == 2){ // si c'est le tri 2
+            printf("Les clients n'ayant pas de code postal sont affiches en premier.");
+            tri_selection_cp(tab);
+        }
+        else if(numero == 3){ //si c'est le tri 3
+            printf("Les clients n'ayant pas de profession sont affiches en premier.");
+            tri_selection_profession(tab);
+        }
+        else{ //si c'est le tri 4
+            printf("Les clients n'ayant pas de date de naissance sont affiches en dernier.");
+            tri_selection_naissance(tab);
+        }
+        for(int i = 0; i<taille_tab; i++){
+            printf("client numero %d :\n", i+1);
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
+        }
+    }
+    else{ // si le numero ne correspond a aucun tri
+        printf("Cette option n'existe pas.");
+    }
+
+}
+
+void tri_selection_nom(CLIENT tab[taille_tab]){ //tri sur une chaine de caractere
+    int deb = 0, fin = taille_tab - 1, ind;
+    char pp[50];
+    CLIENT temp;
+
+    while(deb < fin){
+        strcpy(pp, tab[deb].nom); //le plus petit est le nom de la 1e personne et on le copie dans pp
+        ind = deb;
+        for(int i = deb; i <= fin; i++){
+            if(stricmp(tab[i].nom, pp) < 0){ //on compare lexicalement les 2 donnees
+                strcpy(pp, tab[i].nom);
+                ind = i;
+            }
+        }
+
+        temp = tab[deb];//on echange tout le client et pas juste son nom
+        tab[deb] = tab[ind];
+        tab[ind] = temp;
+        deb++;
+    }
+}
+
+void tri_selection_cp(CLIENT tab[taille_tab]){
+    int deb = 0, fin = taille_tab - 1, ind;
+    char pp[50];
+    CLIENT temp;
+
+    while(deb < fin){
+        strcpy(pp, tab[deb].cp);
+        ind = deb;
+        for(int i = deb; i <= fin; i++){
+            if(stricmp(tab[i].cp, pp) < 0){
+                strcpy(pp, tab[i].cp);
+                ind = i;
+            }
+        }
+
+        temp = tab[deb];
+        tab[deb] = tab[ind];
+        tab[ind] = temp;
+        deb++;
+    }
+}
+
+void tri_selection_profession(CLIENT tab[taille_tab]){
+    int deb = 0, fin = taille_tab - 1, ind;
+    char pp[50];
+    CLIENT temp;
+
+    while(deb < fin){
+        strcpy(pp, tab[deb].profession);
+        ind = deb;
+        for(int i = deb; i <= fin; i++){
+            if(stricmp(tab[i].profession, pp) < 0){
+                strcpy(pp, tab[i].profession);
+                ind = i;
+            }
+        }
+
+        temp = tab[deb];
+        tab[deb] = tab[ind];
+        tab[ind] = temp;
+        deb++;
+    }
+}
+
+void tri_selection_naissance(CLIENT tab[taille_tab]){
+    int deb = 0, fin = taille_tab - 1, ind, pg, date; //la date la plus grande correspond a la personne la plus petite
+    CLIENT temp;
+
+    while(deb < fin){
+        pg = convertir_date(tab[deb].date_naissance);
+        ind = deb;
+        for(int i = deb; i <= fin; i++){
+            date = convertir_date(tab[i].date_naissance);
+            if(date > pg){ //trie du plus jeune au plus age
+                pg = date;
+                ind = i;
+            }
+        }
+
+        temp = tab[deb];
+        tab[deb] = tab[ind];
+        tab[ind] = temp;
+        deb++;
+    }
+}
+
+int convertir_date(char* date){
+    if(date[0] != '\0'){
+        int j, m, a;
+        sscanf(date, "%d/%d/%d", &j, &m, &a); //sscanf marche comme fscanf mais dans une chaine de caracteres (d'ou le s)
+        return a * 1000 + m * 100 + j;
+    }
+    else{
+        return -1;
+    }
+}
+
 void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
     char nom[50],prenom[50],tel[50],mail[50];
     extrait_donnees(annuaire,tab);
@@ -219,6 +370,7 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
         }
     }
 }
+
 
 // filtres
 // est-ce que le critère est soit la première lettre du champ, soit le champ complet ou ça peut être un morceau ?
