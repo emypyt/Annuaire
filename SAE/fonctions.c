@@ -30,7 +30,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         tab[j].nom[i] = '\0';
         i = 0;
         carac = fgetc(annuaire);
-        while(carac != ','){
+        while(carac != ','){ //on cree une variable qui contiendra la ville et le code postal
             ville_cp[i] = carac;
             i++;
             carac = fgetc(annuaire);
@@ -68,6 +68,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
             carac = fgetc(annuaire);
         }
         tab[j].date_naissance[i] = '\0';
+        //on separe la ville du code postal (grace au separateur qui est l'espace) de la variable temporaire qu'on a cree avant
         if(strlen(ville_cp) > 0){
             int ind_var = 0; //indice de ville_cp
             int ind_struct = 0; //indice de ville
@@ -114,7 +115,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
     }
 }
 
-void retrait_retour_ligne(char* chaine){ //pq on met char* et pas juste char? Pour sélectionner le premier caractere de char qui designe la chaine
+void retrait_retour_ligne(char* chaine){ //pq on met char* et pas juste char? Pour selectionner le premier caractere de char qui designe la chaine
     int taille = strlen(chaine);
     if(taille > 0 && chaine[taille-1] == '\n'){ // on met taille>0 pour éviter les pb si la chaine est vide (car on ne peut pas accéder à chaine[-1]
         chaine[taille - 1] = '\0'; // on supprime le \n
@@ -188,7 +189,7 @@ void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
 
 void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
     extrait_donnees(annuaire,tab);
-    int numero;
+    int numero, jour, mois, annee;
     printf("Vous avez choisi d'afficher la liste des donnees de tous les clients.\n");
     printf("0. Pas de tri\n");
     // les clients pour lesquels le champ n'est pas renseigne sont places en tete de liste
@@ -198,6 +199,8 @@ void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
     printf("4. Tri sur la date de naissance, du plus jeune au plus age\n");
     printf("Saisissez le numero correspondant au tri : ");
     scanf("%d", &numero);
+    printf("Saisissez la date du jour au format JJ/MM/AA : \n"); //est ce qu'on laisse ca dans cette fonction ou on la met dans la fonction age_client() ?
+    scanf("%d/%d/%d", &jour, &mois, &annee);
     if(numero == 0 || numero == 1 || numero == 2 || numero == 3 || numero == 4){ // si le numero correspond a un tri
         if(numero == 1){ // si c'est le tri 1
             printf("Les clients n'ayant pas de nom de famille sont affiches en premier.");
@@ -211,7 +214,7 @@ void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
             printf("Les clients n'ayant pas de profession sont affiches en premier.");
             tri_selection_profession(tab);
         }
-        else{ //si c'est le tri 4
+        else if(numero == 4){ //si c'est le tri 4
             printf("Les clients n'ayant pas de date de naissance sont affiches en dernier.");
             tri_selection_naissance(tab);
         }
@@ -224,7 +227,9 @@ void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
             printf("telephone : %s\n", tab[i].telephone);
             printf("adresse mel : %s\n", tab[i].adresse_mel);
             printf("profession : %s\n", tab[i].profession);
-            printf("date naissance : %s\n", tab[i].date_naissance);
+            //printf("date naissance : %s\n", tab[i].date_naissance); //il n'est pas indique qu'on doit afficher la date de naissance du client mais plutot son age
+            printf("age : ");
+            age_client(tab[i].date_naissance, jour, mois, annee);
             printf("\n");
         }
     }
@@ -326,10 +331,28 @@ int convertir_date(char* date){
     if(date[0] != '\0'){
         int j, m, a;
         sscanf(date, "%d/%d/%d", &j, &m, &a); //sscanf marche comme fscanf mais dans une chaine de caracteres (d'ou le s)
-        return a * 1000 + m * 100 + j;
+        return a * 10000 + m * 100 + j;
     }
     else{
         return -1;
+    }
+}
+
+void age_client(char* date, int jour, int mois, int annee){ //est ce qu'on precise le nb de jours et de mois?
+    if(date[0] != '\0'){
+        int jour_client, mois_client, annee_client;
+        sscanf(date, "%d/%d/%d", &jour_client, &mois_client, &annee_client); //lecture de la date de naissance
+
+        int annees_age = annee - annee_client;
+        //int mois_age = mois - mois_client;
+        //int jours_age = jour - jour_client;
+
+        printf("%d ans\n", annees_age);
+        //printf("%d an(s), %d mois et %d jour(s)\n", annees_age, mois_age, jours_age);
+    }
+    else{
+        printf("0 an\n");
+        //printf("0 an(s), 0 mois et 0 jour(s)\n");
     }
 }
 
@@ -400,7 +423,7 @@ if (strcmp(filtre,"nom")==0){
 }
 */
 
-void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){ //affiche une personne bizarre à la fin
+void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){ //affiche une personne bizarre a la fin si la taille ne correspond pas au nombre de lignes du fichier
     extrait_donnees(annuaire, tab);
     int compteur = 0;
     for(int i = 0; i<taille_tab; i++){
@@ -421,5 +444,5 @@ void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){ //affiche une pe
         }
     }
 
-    printf("nombre de clients pour lesquels les donnees sont manquantes : %d", compteur);
+    printf("nombre de clients pour lesquels les donnees sont manquantes : %d\n", compteur);
 }

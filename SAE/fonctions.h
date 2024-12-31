@@ -91,6 +91,15 @@ void tri_selection_naissance(CLIENT tab[taille_tab]); //emy
 int convertir_date(char* date); //emy
 
 /**
+ * @param[in] : date : char*
+ *              jour : int
+ *              mois : int
+ *              annee : int
+ * @post : calcule et affiche l'age du client dont la date de naissance est passee en parametre. Les variables jour, mois et annee correspondent a la date du jour
+ */
+void age_client(char* date, int jour, int mois, int annee);//emy
+
+/**
  * @param[in] : annuaire : FILE*
  *                   tab : CLIENT
  * @post : affiche la liste des donnees de tous les clients avec la possibilite de trier cette liste sur le nom, le code postal, la profession et la date de naissance
