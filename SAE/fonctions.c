@@ -133,7 +133,7 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
     printf("Vous avez choisi d'enregistrer un nouveau client, saisissez un champ puis appuyez sur la touche Entree afin de passer au champ d'apres. \nEntrez un prenom : ");
     char nv_prenom[50];
     fgets(nv_prenom, 50, stdin); // on utilise fgets et pas scanf car scanf gere mal les espaces
-    retrait_retour_ligne(nv_prenom);
+    retrait_retour_ligne(nv_prenom); // pour eviter d'avoir un retour a la ligne
     strcpy(tab[5000].prenom,nv_prenom);
 
     printf("Entrez un nom : ");
@@ -184,7 +184,28 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
 }
 
 void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
-
+    int nb_clients = taille_tab; //je suis pas tres sure
+    int trouve = 0;
+    char tel_recherche[50];
+    printf("Saisir le numero de telephone du client sans espaces/tirets : ");
+    fgets(tel_recherche, 50, stdin);
+    retrait_retour_ligne(tel_recherche); //pour eviter que le saut de ligne rende la comparaison avec strcmp() fausse pour rien
+    for(int i = 0; i < nb_clients; i++){
+        if(strcmp(tab[i].telephone, tel_recherche) == 0){ //si les 2 chaines sont identiques, strcmp() renvoie 0
+            trouve = 1;
+            for(int j = i; j < nb_clients; j++){ //on decale tous les suivants pour supprimer le client
+                tab[j] = tab[j + 1];
+            }
+            nb_clients--; //car on a supprime un client
+            sauvegarde(annuaire, tab); //modifie aussi dans l'annuaire
+        }
+    }
+    if(trouve == 1){
+        printf("Client supprime avec succes.\n");
+    }
+    else{
+        printf("La suppression a echoue car le client n'existe pas.\n");
+    }
 }
 
 void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){

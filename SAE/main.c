@@ -17,7 +17,7 @@ int main(){
     }
     extrait_donnees(annuaire,tab);//a laisser, elle nous sert pour toutes les fonctions principales, ca permet de nous en servir qu'une seule fois
 
-    // MENU  (est ce que on le laisse dans le main ou on fait une fonction menu qu'on appelle dans le main ensuite?)on peut le laisser là je pense
+    // MENU
     int choix = -1, choix_modif, choix_affichage, choix_verif, choix_sauvegarde; //on initialise choix a -1 pour pouvoir rentrer dans la boucle
     printf("Bonjour !\n");
     while(choix != 0){
@@ -248,7 +248,7 @@ int main(){
             printf("1. Oui\n");
             printf("0. Non\n");
             printf("Saisissez le numero correspondant a votre choix");
-            scanf(%d,choix_sauvegarde);
+            scanf("%d",choix_sauvegarde);
             switch(choix_sauvegarde){
             case 1:
                 sauvegarde(annuaire,tab);
@@ -267,6 +267,8 @@ int main(){
     printf("\n");
     printf("Merci, a bientot.\n");
 
+    // ajout_client(annuaire, tab);
+    // suppression_client(annuaire, tab);
     // affiche_manquants(annuaire, tab);
     // affichage_client(annuaire, tab);
     // extrait_donnees(annuaire, tab);
