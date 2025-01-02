@@ -120,15 +120,25 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]); //sel
  */
 void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]); //emy
 
-void filtre(FILE* annuaire,CLIENT tab[taille_tab]);
+/**
+ * @param[in] : annuaire : FILE*
+ *                   tab : CLIENT
+ * @post : affiche la liste des clients suivant le filtre et le critere donnes
+ */
+void filtre(FILE* annuaire,CLIENT tab[taille_tab]); //selena
 
 /**
  * @param[in] : annuaire : FILE*
  *                   tab : CLIENT
- * @post : ecrit dans un nouvel annuaire les éventuelles modifications apportees
+ * @post : met a jour l'annuaire suivant le contenu du tableau
  */
 void sauvegarde(FILE* annuaire, CLIENT tab[taille_tab]); //selena
 
-void modification_client(FILE* annuaire, CLIENT tab[taille_tab]);
+/**
+ * @param[in] : annuaire : FILE*
+ *                   tab : CLIENT
+ * @post : modifie un client dans l'annuaire et le tableau
+ */
+void modification_client(FILE* annuaire, CLIENT tab[taille_tab]); //selena
 
 #endif // FONCTIONS_H_INCLUDED

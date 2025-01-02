@@ -481,13 +481,13 @@ void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){ //affiche une pe
 }
 
 void sauvegarde(FILE* annuaire, CLIENT tab[taille_tab]){
-    FILE * annuaire_sauvegarde = fopen("annuaire_sauvegarde", "a+");
+    FILE * annuaire_sauvegarde = fopen("annuaire_sauvegarde.csv", "a+");//creation d'un annuaire temporaire
     if (annuaire_sauvegarde == NULL ){
         printf("Echec creation fichier \n");
         perror("fopen");
         exit(EXIT_FAILURE);
     }
-    for (int i=0;i<taille_tab;i++){
+    for (int i=0;i<taille_tab;i++){//ecrit toutes les modifications du tableau dans l'annuaire temporaire
         if(strcmp(tab[i].ville,"")==0||strcmp(tab[i].cp,"")==0){
             fprintf(annuaire_sauvegarde,"%s,%s,%s%s,%s,%s,%s,%s\n",tab[i].prenom,tab[i].nom,tab[i].ville,tab[i].cp,tab[i].telephone,tab[i].adresse_mel,tab[i].profession,tab[i].date_naissance);
         }
@@ -495,10 +495,14 @@ void sauvegarde(FILE* annuaire, CLIENT tab[taille_tab]){
             fprintf(annuaire_sauvegarde,"%s,%s,%s %s,%s,%s,%s,%s\n",tab[i].prenom,tab[i].nom,tab[i].ville,tab[i].cp,tab[i].telephone,tab[i].adresse_mel,tab[i].profession,tab[i].date_naissance);
         }
     }
+    fclose(annuaire);
     fclose(annuaire_sauvegarde);
+    remove("annuaire_exemple.csv");//supprime l'annuaire de depart
+    rename("annuaire_sauvegarde.csv","annuaire_exemple.csv");//renomme l'annuaire avec les modifications sous le nom de l'annuaire de depart
+    fopen(chemin,"a+");//ré-ouverture du nouvel annuaire pour pouvoir enchainer les fonctions
 }
 
-void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){//pour l'instant, la fonction ne modifie que le tableau
+void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){
     char tel_a_rechercher[50];
     printf("Entrez le numero de telephone du client a modifier : ");
     fgets(tel_a_rechercher,50,stdin);
@@ -576,7 +580,7 @@ void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){//pour l'instan
         strcpy(tab[i].date_naissance,nv_naissance);
         ajout_retour_ligne(nv_naissance);
 
-        printf("Voici le client modifie  :\n")
+        printf("Voici le client modifie  :\n");
         printf("prenom : %s\n", tab[i].prenom);
         printf("nom : %s\n", tab[i].nom);
         printf("ville : %s\n", tab[i].ville);
@@ -585,5 +589,6 @@ void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){//pour l'instan
         printf("adresse mel : %s\n", tab[i].adresse_mel);
         printf("profession : %s\n", tab[i].profession);
         printf("date naissance : %s\n", tab[i].date_naissance);
+        sauvegarde(annuaire,tab);//modifie aussi dans l'annuaire
     }
 }

@@ -53,3 +53,21 @@
 	<string.h>
 	"fonctions.h"
 
+1735836456 source:d:\iut_travail\dev\sae-dev\sae\fonctions.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"fonctions.h"
+
+1735828868 d:\iut_travail\dev\sae-dev\sae\fonctions.h
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"fonctions.h"
+
+1735836484 source:d:\iut_travail\dev\sae-dev\sae\main.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"fonctions.h"
+
