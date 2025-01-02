@@ -188,7 +188,7 @@ void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
 }
 
 void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
-    extrait_donnees(annuaire,tab);
+    //extrait_donnees(annuaire,tab);si tu es ok a la laisser dans le main on peut supprimer cette ligne
     int numero, jour, mois, annee;
     printf("Vous avez choisi d'afficher la liste des donnees de tous les clients.\n");
     printf("0. Pas de tri\n");
@@ -358,7 +358,6 @@ void age_client(char* date, int jour, int mois, int annee){ //est ce qu'on preci
 
 void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
     char nom[50],prenom[50],tel[50],mail[50];
-    extrait_donnees(annuaire,tab);
 
     printf("Entrez le numero de telephone d'un client : ");
     fgets(tel, 50, stdin);
@@ -396,35 +395,69 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
 
 
 // filtres
-// est-ce que le critère est soit la première lettre du champ, soit le champ complet ou ça peut être un morceau ?
 // si c'est un morceau (le + compliqué), parcourir le critère et regarder si la lettre est dans le tableau, utilisation de strchr
-/*
-char filtre[20],critere[50];
-printf("Choisissez votre filtre entre le nom, le prenom, la profession, le code postal et l'age : ");
-fgets(filtre,20,stdin);
-retrait_retour_ligne(filtre);
-if (strcmp(filtre,"nom")==0){
+void filtre(FILE* annuaire,CLIENT tab[taille_tab]){
+    char filtre[20],critere[50];
+    printf("Choisissez votre filtre entre le nom, le prenom, la profession, le code postal et l'age : ");
+    fgets(filtre,20,stdin);
+    retrait_retour_ligne(filtre);
     printf("Entrez le critere : ");
     fgets(critere,50,stdin);
     retrait_retour_ligne(critere);
-    for(int i=0;i<taille_tab;i++){
-        if(strcmp(critere,tab[i].nom)==0){
-            printf("prenom : %s\n", tab[i].prenom);
-            printf("nom : %s\n", tab[i].nom);
-            printf("ville : %s\n", tab[i].ville);
-            printf("cp : %s\n", tab[i].cp);
-            printf("telephone : %s\n", tab[i].telephone);
-            printf("adresse mel : %s\n", tab[i].adresse_mel);
-            printf("profession : %s\n", tab[i].profession);
-            printf("date naissance : %s\n", tab[i].date_naissance);
-            printf("\n");
+    if (strcmp(filtre,"nom")==0){
+        for(int i=0;i<taille_tab;i++){
+            int j=0;
+            int validation=1;
+            char carac_critere[2]={critere[j]};
+            char carac_nom[2]={tab[i].nom[j]};
+            while(carac_critere!='\0'&&carac_nom!='\0'&&validation==1){
+                if(strcmp(carac_critere,carac_nom)!=0){
+                    validation=0;
+                }
+                j++;
+                carac_critere[0]=critere[j];
+                carac_nom[0]=tab[i].nom[j];
+            }
+            if (validation==1){
+                printf("prenom : %s\n", tab[i].prenom);
+                printf("nom : %s\n", tab[i].nom);
+                printf("ville : %s\n", tab[i].ville);
+                printf("cp : %s\n", tab[i].cp);
+                printf("telephone : %s\n", tab[i].telephone);
+                printf("adresse mel : %s\n", tab[i].adresse_mel);
+                printf("profession : %s\n", tab[i].profession);
+                printf("date naissance : %s\n", tab[i].date_naissance);
+                printf("\n");
+            }
         }
     }
+    /*else if (strcmp(filtre,"prenom")==0){
+        for(int i=0;i<taille_tab;i++){
+            int j=0;
+            int validation=1;
+            while(critere[j]!='\0'&&validation==1){
+                if(strcmp(critere[j],(tab[i].prenom)[j])!=0){
+                    validation=0;
+                }
+                j++;
+            }
+            if (validation==1){
+                printf("prenom : %s\n", tab[i].prenom);
+                printf("nom : %s\n", tab[i].nom);
+                printf("ville : %s\n", tab[i].ville);
+                printf("cp : %s\n", tab[i].cp);
+                printf("telephone : %s\n", tab[i].telephone);
+                printf("adresse mel : %s\n", tab[i].adresse_mel);
+                printf("profession : %s\n", tab[i].profession);
+                printf("date naissance : %s\n", tab[i].date_naissance);
+                printf("\n");
+            }
+        }
+    }*/
 }
-*/
 
 void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){ //affiche une personne bizarre a la fin si la taille ne correspond pas au nombre de lignes du fichier
-    extrait_donnees(annuaire, tab);
+    //extrait_donnees(annuaire, tab); idem
     int compteur = 0;
     for(int i = 0; i<taille_tab; i++){
         if (strlen(tab[i].prenom) == 0 || strlen(tab[i].nom) == 0 || strlen(tab[i].ville) == 0 ||
@@ -445,4 +478,112 @@ void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){ //affiche une pe
     }
 
     printf("nombre de clients pour lesquels les donnees sont manquantes : %d\n", compteur);
+}
+
+void sauvegarde(FILE* annuaire, CLIENT tab[taille_tab]){
+    FILE * annuaire_sauvegarde = fopen("annuaire_sauvegarde", "a+");
+    if (annuaire_sauvegarde == NULL ){
+        printf("Echec creation fichier \n");
+        perror("fopen");
+        exit(EXIT_FAILURE);
+    }
+    for (int i=0;i<taille_tab;i++){
+        if(strcmp(tab[i].ville,"")==0||strcmp(tab[i].cp,"")==0){
+            fprintf(annuaire_sauvegarde,"%s,%s,%s%s,%s,%s,%s,%s\n",tab[i].prenom,tab[i].nom,tab[i].ville,tab[i].cp,tab[i].telephone,tab[i].adresse_mel,tab[i].profession,tab[i].date_naissance);
+        }
+        else{
+            fprintf(annuaire_sauvegarde,"%s,%s,%s %s,%s,%s,%s,%s\n",tab[i].prenom,tab[i].nom,tab[i].ville,tab[i].cp,tab[i].telephone,tab[i].adresse_mel,tab[i].profession,tab[i].date_naissance);
+        }
+    }
+    fclose(annuaire_sauvegarde);
+}
+
+void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){//pour l'instant, la fonction ne modifie que le tableau
+    char tel_a_rechercher[50];
+    printf("Entrez le numero de telephone du client a modifier : ");
+    fgets(tel_a_rechercher,50,stdin);
+    retrait_retour_ligne(tel_a_rechercher);
+    int i=0;
+    while(strcmp(tel_a_rechercher,tab[i].telephone)!=0&&i<taille_tab){
+        i++;
+    }
+    if(strcmp(tel_a_rechercher,tab[i].telephone)==0){
+        printf("Voici le client que vous voulez modifier :\n");
+        printf("prenom : %s\n", tab[i].prenom);
+        printf("nom : %s\n", tab[i].nom);
+        printf("ville : %s\n", tab[i].ville);
+        printf("cp : %s\n", tab[i].cp);
+        printf("telephone : %s\n", tab[i].telephone);
+        printf("adresse mel : %s\n", tab[i].adresse_mel);
+        printf("profession : %s\n", tab[i].profession);
+        printf("date naissance : %s\n", tab[i].date_naissance);
+        printf("\nSaisissez un champ puis appuyez sur la touche Entree afin de passer au champ d'apres. \nEntrez un prenom : ");
+        char nv_prenom[50];
+        fgets(nv_prenom, 50, stdin); // on utilise fgets et pas scanf car scanf gere mal les espaces
+        retrait_retour_ligne(nv_prenom);
+        strcpy(tab[i].prenom,nv_prenom);
+
+        printf("Entrez un nom : ");
+        char nv_nom[50];
+        fgets(nv_nom, 50, stdin);
+        retrait_retour_ligne(nv_nom);
+        strcpy(tab[i].nom,nv_nom); // mais si on met 5000 ca va pas aller si on ajoute 3 personnes par exemple
+
+        printf("Entrez une ville : ");
+        char nv_ville[50];
+        fgets(nv_ville, 50, stdin);
+        retrait_retour_ligne(nv_ville);
+        strcpy(tab[i].ville,nv_ville);
+
+        printf("Entrez un code postal : ");
+        char nv_cp[50];
+        fgets(nv_cp, 50, stdin);
+        retrait_retour_ligne(nv_cp);
+        strcpy(tab[i].cp,nv_cp);
+
+        char nv_tel[50];
+        int num_valide;
+        do{
+            num_valide=1;
+            printf("Entrez un numero de telephone : ");
+            fgets(nv_tel, 50, stdin);
+            retrait_retour_ligne(nv_tel);
+            for (int j=0;j<taille_tab;j++){
+                if(j!=i&&strcmp(tab[j].telephone,nv_tel)==0){
+                    num_valide=0;
+                }
+            }
+        }while(num_valide!=1);
+        strcpy(tab[i].telephone,nv_tel);
+
+        printf("Entrez une adresse mail : ");
+        char nv_mail[50];
+        fgets(nv_mail, 50, stdin);
+        retrait_retour_ligne(nv_mail);
+        strcpy(tab[i].adresse_mel,nv_mail);
+
+        printf("Entrez une profession : ");
+        char nv_profession[50];
+        fgets(nv_profession, 50, stdin);
+        retrait_retour_ligne(nv_profession);
+        strcpy(tab[i].profession,nv_profession);
+
+        printf("Entrez une date de naissance : ");
+        char nv_naissance[50];
+        fgets(nv_naissance, 50, stdin);
+        retrait_retour_ligne(nv_naissance);
+        //on n'enleve pas le retour a la ligne ici car sinon ca ne revient pas a la ligne pour la saisie du client d'apres
+        strcpy(tab[i].date_naissance,nv_naissance);
+        ajout_retour_ligne(nv_naissance);
+
+        printf("Voici le client modifie  :\n")
+        printf("prenom : %s\n", tab[i].prenom);
+        printf("nom : %s\n", tab[i].nom);
+        printf("ville : %s\n", tab[i].ville);
+        printf("cp : %s\n", tab[i].cp);
+        printf("telephone : %s\n", tab[i].telephone);
+        printf("adresse mel : %s\n", tab[i].adresse_mel);
+        printf("profession : %s\n", tab[i].profession);
+        printf("date naissance : %s\n", tab[i].date_naissance);
+    }
 }
