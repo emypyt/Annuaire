@@ -16,8 +16,8 @@ int main(){
         exit(EXIT_FAILURE);
     }
     extrait_donnees(annuaire,tab);//a laisser, elle nous sert pour toutes les fonctions principales, ca permet de nous en servir qu'une seule fois
-
     // MENU
+    //choix ne repasse jamais a 0 ? Meme si ça fonctionne, je trouve cela etrange
     int choix = -1, choix_modif, choix_affichage, choix_verif, choix_sauvegarde; //on initialise choix a -1 pour pouvoir rentrer dans la boucle
     printf("Bonjour !\n");
     while(choix != 0){
@@ -41,6 +41,7 @@ int main(){
 
             switch(choix_verif){ //tests de verification du choix
             case 1:
+                //choix=0;// on ne devrait pas en mettre un ici par securite ?
                 break;
 
             case 0:
@@ -143,7 +144,7 @@ int main(){
             printf("1. La liste de tous les clients (avec la possibilite d'y effectuer un tri)\n");
             printf("2. Toutes les donnees d'un client a partir de son nom, son prenom et son numero de telephone ou son adresse mel.\n"); // a modifier en fonction de ce qui a été compris;
             printf("3. Le nombre et de la liste de tous les clients pour lesquels des donnees sont manquantes dans l'annuaire.\n");
-            printf("4. La liste des clients repondant a un critere donne. (Un filtre sur le nom, le prenom, la profession, le code postal, l'age)\n");
+            printf("4. La liste des clients repondant a un filtre et un critere donnes. (Un filtre sur le nom, le prenom, la profession, le code postal, l'age)\n");
             printf("5. Revenir au menu princial.\n");
             printf("\n");
             printf("Saisissez le numero correspondant a votre choix : \n");
@@ -213,8 +214,8 @@ int main(){
 
                 break;
 
-            case 4: //si la personne veut afficher avec de filtres
-                printf("Vous avez choisi d'afficher la liste des clients répondant a un critere donne, etes-vous surs ?\n");
+            case 4: //si la personne veut afficher avec des filtres
+                printf("Vous avez choisi d'afficher la liste des clients répondant a un filtre et un critere donnes, etes-vous surs ?\n");
                 printf("1. Oui\n");
                 printf("0. Non\n");
                 printf("Saisissez le numero correspondant a votre choix : \n");
@@ -222,7 +223,7 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    // appel de la fonction
+                    filtre(annuaire,tab);// appel de la fonction
                     break;
 
                 case 0:
@@ -247,17 +248,17 @@ int main(){
             printf("Vous avez choisi de sauvegarder le fichier. Etes-vous sur(e) de votre choix ?\n");
             printf("1. Oui\n");
             printf("0. Non\n");
-            printf("Saisissez le numero correspondant a votre choix");
-            scanf("%d",choix_sauvegarde);
+            printf("Saisissez le numero correspondant a votre choix : \n");
+            scanf("%d",&choix_sauvegarde);
             switch(choix_sauvegarde){
             case 1:
                 sauvegarde(annuaire,tab);
+                printf("Fichier suavegarde avec succes.");
                 break;
             case 0:
                 break;
             default:
                 printf("Cette option n'existe pas.\n");
-
             }
             break;
         default :
@@ -267,31 +268,6 @@ int main(){
     printf("\n");
     printf("Merci, a bientot.\n");
 
-    // ajout_client(annuaire, tab);
-    // suppression_client(annuaire, tab);
-    // affiche_manquants(annuaire, tab);
-    // affichage_client(annuaire, tab);
-    // extrait_donnees(annuaire, tab);
-    // printf("%s", tab[16].date_naissance);
-
-//    int ind = 0;
-//    char carac;
-//    carac = fgetc(annuaire);
-//    while(carac != '\n'){
-//            ind++;
-//            carac = fgetc(annuaire);
-//    }
-//    rewind()
-
-    /*test ajout_client
-    ajout_client(annuaire,tab);
-    printf("%s",tab[5000].prenom);
-    */
-    // test affichage nom_prenom_tel_mail
-    //affichage_nom_prenom_tel_mail(annuaire,tab);
-    //
-
-    //filtre(annuaire,tab);
     fclose(annuaire);
     return EXIT_SUCCESS;
 }

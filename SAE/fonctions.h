@@ -116,16 +116,55 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]); //sel
 /**
  * @param[in] : annuaire : FILE*
  *                   tab : CLIENT
- * @post : affiche le nombre et la liste de tous les clients pour lesquels des donnees sont manquantes dans l'annuaire
+ * @post : affiche la liste des clients suivant le filtre et le critere donnes
  */
-void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]); //emy
+void filtre(FILE* annuaire,CLIENT tab[taille_tab]); //selena
+
+/**
+ * @param[in] : tab : CLIENT
+ *                  critere : [char]
+ *                  position : int
+ * @post : affiche la liste des clients suivant le nom et le critere donnes
+ */
+void filtre_nom(CLIENT tab[taille_tab],char critere[50],int position); //selena
+
+/**
+ * @param[in] : tab : CLIENT
+ *                  critere : [char]
+ *                  position : int
+ * @post : affiche la liste des clients suivant le prenom et le critere donnes
+ */
+void filtre_prenom(CLIENT tab[taille_tab],char critere[50],int position); //selena
+
+/**
+ * @param[in] : tab : CLIENT
+ *                  critere : [char]
+ *                  position : int
+ * @post : affiche la liste des clients suivant la profession et le critere donnes
+ */
+void filtre_profession(CLIENT tab[taille_tab],char critere[50],int position); //selena
+
+/**
+ * @param[in] : tab : CLIENT
+ *                  critere : [char]
+ *                  position : int
+ * @post : affiche la liste des clients suivant le code postal et le critere donnes
+ */
+void filtre_cp(CLIENT tab[taille_tab],char critere[50],int position); //selena
+
+/**
+ * @param[in] : tab : CLIENT
+ *                  critere : [char]
+ * @post : affiche la liste des clients suivant l'age et le critere donnes
+ */
+void filtre_age(CLIENT tab[taille_tab],char critere[50]); //selena
 
 /**
  * @param[in] : annuaire : FILE*
  *                   tab : CLIENT
- * @post : affiche la liste des clients suivant le filtre et le critere donnes
+ * @post : affiche le nombre et la liste de tous les clients pour lesquels des donnees sont manquantes dans l'annuaire
  */
-void filtre(FILE* annuaire,CLIENT tab[taille_tab]); //selena
+void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]); //emy
 
 /**
  * @param[in] : annuaire : FILE*
@@ -140,5 +179,7 @@ void sauvegarde(FILE* annuaire, CLIENT tab[taille_tab]); //selena
  * @post : modifie un client dans l'annuaire et le tableau
  */
 void modification_client(FILE* annuaire, CLIENT tab[taille_tab]); //selena
+
+
 
 #endif // FONCTIONS_H_INCLUDED

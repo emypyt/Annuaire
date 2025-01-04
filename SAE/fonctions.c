@@ -220,7 +220,7 @@ void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
     printf("4. Tri sur la date de naissance, du plus jeune au plus age\n");
     printf("Saisissez le numero correspondant au tri : ");
     scanf("%d", &numero);
-    printf("Saisissez la date du jour au format JJ/MM/AA : \n"); //est ce qu'on laisse ca dans cette fonction ou on la met dans la fonction age_client() ?
+    printf("Saisissez la date du jour au format JJ/MM/AAAA : \n"); //est ce qu'on laisse ca dans cette fonction ou on la met dans la fonction age_client() ?
     scanf("%d/%d/%d", &jour, &mois, &annee);
     if(numero == 0 || numero == 1 || numero == 2 || numero == 3 || numero == 4){ // si le numero correspond a un tri
         if(numero == 1){ // si c'est le tri 1
@@ -359,7 +359,7 @@ int convertir_date(char* date){
     }
 }
 
-void age_client(char* date, int jour, int mois, int annee){ //est ce qu'on precise le nb de jours et de mois?
+void age_client(char* date, int jour, int mois, int annee){ //est ce qu'on precise le nb de jours et de mois? en général, seule l'année compte
     if(date[0] != '\0'){
         int jour_client, mois_client, annee_client;
         sscanf(date, "%d/%d/%d", &jour_client, &mois_client, &annee_client); //lecture de la date de naissance
@@ -414,9 +414,6 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
     }
 }
 
-
-// filtres
-// si c'est un morceau (le + compliqué), parcourir le critère et regarder si la lettre est dans le tableau, utilisation de strchr
 void filtre(FILE* annuaire,CLIENT tab[taille_tab]){
     char filtre[20],critere[50];
     printf("Choisissez votre filtre entre le nom, le prenom, la profession, le code postal et l'age : ");
@@ -425,57 +422,192 @@ void filtre(FILE* annuaire,CLIENT tab[taille_tab]){
     printf("Entrez le critere : ");
     fgets(critere,50,stdin);
     retrait_retour_ligne(critere);
-    if (strcmp(filtre,"nom")==0){
-        for(int i=0;i<taille_tab;i++){
-            int j=0;
-            int validation=1;
-            char carac_critere[2]={critere[j]};
-            char carac_nom[2]={tab[i].nom[j]};
-            while(carac_critere!='\0'&&carac_nom!='\0'&&validation==1){
-                if(strcmp(carac_critere,carac_nom)!=0){
-                    validation=0;
-                }
-                j++;
-                carac_critere[0]=critere[j];
-                carac_nom[0]=tab[i].nom[j];
+    if (stricmp(filtre,"nom")==0){
+        int pos;
+        printf("A quelle position dans le filtre votre motif commence-t-il ? ");
+        scanf("%d",&pos);
+        filtre_nom(tab,critere,pos);
+    }
+    else if (stricmp(filtre,"prenom")==0){
+        int pos;
+        printf("A quelle position dans le filtre votre motif commence-t-il ? ");
+        scanf("%d",&pos);
+        filtre_prenom(tab,critere,pos);
+    }
+    else if (stricmp(filtre,"profession")==0){
+        int pos;
+        printf("A quelle position dans le filtre votre motif commence-t-il ? ");
+        scanf("%d",&pos);
+        filtre_profession(tab,critere,pos);
+    }
+    else if (stricmp(filtre,"code postal")==0){
+        int pos;
+        printf("A quelle position dans le filtre votre motif commence-t-il ? ");
+        scanf("%d",&pos);
+        filtre_cp(tab,critere,pos);
+    }
+    else if (stricmp(filtre,"age")==0){
+        filtre_age(tab,critere);
+    }
+}
+
+void filtre_nom(CLIENT tab[taille_tab],char critere[50],int position){
+    for(int i=0;i<taille_tab;i++){
+        int j=position-1;
+        int ind_critere=0;
+        int validation=1;
+        char carac_critere[2]={critere[ind_critere]};
+        char carac_nom[2]={tab[i].nom[j]};
+        while(carac_critere[0]!='\0'&&carac_nom[0]!='\0'&&validation==1){
+            if(stricmp(carac_critere,carac_nom)!=0){
+                validation=0;
             }
-            if (validation==1){
-                printf("prenom : %s\n", tab[i].prenom);
-                printf("nom : %s\n", tab[i].nom);
-                printf("ville : %s\n", tab[i].ville);
-                printf("cp : %s\n", tab[i].cp);
-                printf("telephone : %s\n", tab[i].telephone);
-                printf("adresse mel : %s\n", tab[i].adresse_mel);
-                printf("profession : %s\n", tab[i].profession);
-                printf("date naissance : %s\n", tab[i].date_naissance);
-                printf("\n");
-            }
+            j++;
+            ind_critere++;
+            carac_critere[0]=critere[ind_critere];
+            carac_nom[0]=tab[i].nom[j];
+        }
+        if (strlen(tab[i].nom)==0){
+            validation=0;
+        }
+        if (validation==1){
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
         }
     }
-    /*else if (strcmp(filtre,"prenom")==0){
-        for(int i=0;i<taille_tab;i++){
-            int j=0;
-            int validation=1;
-            while(critere[j]!='\0'&&validation==1){
-                if(strcmp(critere[j],(tab[i].prenom)[j])!=0){
-                    validation=0;
-                }
-                j++;
-            }
-            if (validation==1){
-                printf("prenom : %s\n", tab[i].prenom);
-                printf("nom : %s\n", tab[i].nom);
-                printf("ville : %s\n", tab[i].ville);
-                printf("cp : %s\n", tab[i].cp);
-                printf("telephone : %s\n", tab[i].telephone);
-                printf("adresse mel : %s\n", tab[i].adresse_mel);
-                printf("profession : %s\n", tab[i].profession);
-                printf("date naissance : %s\n", tab[i].date_naissance);
-                printf("\n");
-            }
-        }
-    }*/
 }
+
+void filtre_prenom(CLIENT tab[taille_tab],char critere[50],int position){
+    for(int i=0;i<taille_tab;i++){
+        int j=position-1;
+        int ind_critere=0;
+        int validation=1;
+        char carac_critere[2]={critere[ind_critere]};
+        char carac_prenom[2]={tab[i].prenom[j]};
+        while(carac_critere[0]!='\0' && carac_prenom[0]!='\0' && validation==1){
+            if(stricmp(carac_critere,carac_prenom)!=0){
+                validation=0;
+            }
+            j++;
+            ind_critere++;
+            carac_critere[0]=critere[ind_critere];
+            carac_prenom[0]=tab[i].prenom[j];
+        }
+        if (strlen(tab[i].prenom)==0){
+            validation=0;
+        }
+        if (validation==1){
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
+        }
+    }
+}
+
+void filtre_profession(CLIENT tab[taille_tab],char critere[50],int position){
+    for(int i=0;i<taille_tab;i++){
+        int j=position-1;
+        int ind_critere=0;
+        int validation=1;
+        char carac_critere[2]={critere[ind_critere]};
+        char carac_profession[2]={tab[i].profession[j]};
+        while(carac_critere[0]!='\0'&&carac_profession[0]!='\0'&&validation==1){
+            if(stricmp(carac_critere,carac_profession)!=0){
+                validation=0;
+            }
+            j++;
+            ind_critere++;
+            carac_critere[0]=critere[ind_critere];
+            carac_profession[0]=tab[i].profession[j];
+        }
+        if (strlen(tab[i].profession)==0){
+            validation=0;
+        }
+        if (validation==1){
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
+        }
+    }
+}
+
+void filtre_cp(CLIENT tab[taille_tab],char critere[50],int position){
+    for(int i=0;i<taille_tab;i++){
+        int j=position-1;
+        int ind_critere=0;
+        int validation=1;
+        char carac_critere[2]={critere[ind_critere]};
+        char carac_cp[2]={tab[i].cp[j]};
+        while(carac_critere[0]!='\0'&&carac_cp[0]!='\0'&&validation==1){
+            if(stricmp(carac_critere,carac_cp)!=0){
+                validation=0;
+            }
+            j++;
+            ind_critere++;
+            carac_critere[0]=critere[ind_critere];
+            carac_cp[0]=tab[i].cp[j];
+        }
+        if (strlen(tab[i].cp)==0){
+            validation=0;
+        }
+        if (validation==1){
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
+        }
+    }
+}
+
+void filtre_age(CLIENT tab[taille_tab],char critere[50]){
+    int critere_age;
+    sscanf(critere,"%d",&critere_age);
+    for(int i=0;i<taille_tab;i++){
+        int jour, mois, annee,age;
+        int validation=1;
+        sscanf(tab[i].date_naissance, "%d/%d/%d", &jour, &mois, &annee);
+        age=2025-annee;
+        if (age!=critere_age || strlen(tab[i].date_naissance)==0){
+            validation=0;
+        }
+        if (validation==1){
+            printf("prenom : %s\n", tab[i].prenom);
+            printf("nom : %s\n", tab[i].nom);
+            printf("ville : %s\n", tab[i].ville);
+            printf("cp : %s\n", tab[i].cp);
+            printf("telephone : %s\n", tab[i].telephone);
+            printf("adresse mel : %s\n", tab[i].adresse_mel);
+            printf("profession : %s\n", tab[i].profession);
+            printf("date naissance : %s\n", tab[i].date_naissance);
+            printf("\n");
+        }
+    }
+}
+
 
 void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){ //affiche une personne bizarre a la fin si la taille ne correspond pas au nombre de lignes du fichier
     //extrait_donnees(annuaire, tab); idem
