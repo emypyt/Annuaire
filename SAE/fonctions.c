@@ -130,13 +130,14 @@ void ajout_retour_ligne(char* chaine){ //pq on met char* et pas juste char?
 }
 
 void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
-    printf("Vous avez choisi d'enregistrer un nouveau client, saisissez un champ puis appuyez sur la touche Entree afin de passer au champ d'apres. \nEntrez un prenom : ");
+    printf("Vous avez choisi d'enregistrer un nouveau client, saisissez un champ puis appuyez sur la touche Entree afin de passer au champ d'apres. \nEntrez un prenom (facultatif) : ");
     char nv_prenom[50];
+    fflush(stdin); //il faut vider le tampon d'ecriture car ca met un \n a cause du scanf du menu
     fgets(nv_prenom, 50, stdin); // on utilise fgets et pas scanf car scanf gere mal les espaces
     retrait_retour_ligne(nv_prenom); // pour eviter d'avoir un retour a la ligne
     strcpy(tab[5000].prenom,nv_prenom);
 
-    printf("Entrez un nom : ");
+    printf("Entrez un nom (facultatif) : ");
     char nv_nom[50];
     fgets(nv_nom, 50, stdin);
     retrait_retour_ligne(nv_nom);
@@ -148,31 +149,31 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
     retrait_retour_ligne(nv_ville);
     strcpy(tab[5000].ville,nv_ville);
 
-    printf("Entrez un code postal : ");
+    printf("Entrez un code postal (facultatif) : ");
     char nv_cp[50];
     fgets(nv_cp, 50, stdin);
     retrait_retour_ligne(nv_cp);
     strcpy(tab[5000].cp,nv_cp);
 
-    printf("Entrez un numero de telephone : ");
+    printf("Entrez un numero de telephone sans espaces/tirets (obligatoire) : ");
     char nv_tel[50];
     fgets(nv_tel, 50, stdin);
     retrait_retour_ligne(nv_tel);
     strcpy(tab[5000].telephone,nv_tel);
 
-    printf("Entrez une adresse mail : ");
+    printf("Entrez une adresse mail (facultatif) : ");
     char nv_mail[50];
     fgets(nv_mail, 50, stdin);
     retrait_retour_ligne(nv_mail);
     strcpy(tab[5000].adresse_mel,nv_mail);
 
-    printf("Entrez une profession : ");
+    printf("Entrez une profession (facultatif) : ");
     char nv_profession[50];
     fgets(nv_profession, 50, stdin);
     retrait_retour_ligne(nv_profession);
     strcpy(tab[5000].profession,nv_profession);
 
-    printf("Entrez une date de naissance : ");
+    printf("Entrez une date de naissance au format JJ/MM/AAAA (facultatif) : ");
     char nv_naissance[50];
     fgets(nv_naissance, 50, stdin);
     retrait_retour_ligne(nv_naissance);
@@ -188,6 +189,7 @@ void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
     int trouve = 0;
     char tel_recherche[50];
     printf("Saisir le numero de telephone du client sans espaces/tirets : ");
+    fflush(stdin); //il faut vider le tampon d'ecriture car ca met un \n a cause du scanf du menu
     fgets(tel_recherche, 50, stdin);
     retrait_retour_ligne(tel_recherche); //pour eviter que le saut de ligne rende la comparaison avec strcmp() fausse pour rien
     for(int i = 0; i < nb_clients; i++){
