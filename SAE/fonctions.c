@@ -13,7 +13,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
     int i = 0;
     char carac = fgetc(annuaire);
     while (carac != EOF){
-        char ville_cp[50] = ""; //on met une chaine vide sinon elle ne se réinitialise pas au tour d'apres
+        char ville_cp[50] = ""; //on met une chaine vide sinon elle ne se reinitialise pas au tour d'apres
         while(carac != ','){
             tab[j].prenom[i] = carac;
             i++;
@@ -96,21 +96,6 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
         }
         i = 0;
         carac = fgetc(annuaire);
-        //  && (ville_cp[ind_var+1]<48 && ville_cp[ind_var+1]>57)
-        // Je fais des tests, la mise en commentaire est temporaire
-
-        /*
-        printf("%d", j);
-        printf("prenom : %s\n", tab[j].prenom);
-        printf("nom : %s\n", tab[j].nom);
-        printf("ville : %s\n", tab[j].ville);
-        printf("cp : %s\n", tab[j].cp);
-        printf("telephone : %s\n", tab[j].telephone);
-        printf("adresse mel : %s\n", tab[j].adresse_mel);
-        printf("profession : %s\n", tab[j].profession);
-        printf("date naissance : %s\n", tab[j].date_naissance);
-        printf("\n");*/
-
         j++;
     }
 }
@@ -381,7 +366,7 @@ void age_client(char* date, int jour, int mois, int annee){ //est ce qu'on preci
 
 void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
     char nom[50],prenom[50],tel[50],mail[50];
-
+    fflush(stdin);
     printf("Entrez le numero de telephone d'un client : ");
     fgets(tel, 50, stdin);
     retrait_retour_ligne(tel);
@@ -418,6 +403,7 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
 
 void filtre(FILE* annuaire,CLIENT tab[taille_tab]){
     char filtre[20],critere[50];
+    fflush(stdin);
     printf("Choisissez votre filtre entre le nom, le prenom, la profession, le code postal et l'age : ");
     fgets(filtre,20,stdin);
     retrait_retour_ligne(filtre);
@@ -586,13 +572,20 @@ void filtre_cp(CLIENT tab[taille_tab],char critere[50],int position){
 }
 
 void filtre_age(CLIENT tab[taille_tab],char critere[50]){
-    int critere_age;
+    int critere_age,j,m,a;
     sscanf(critere,"%d",&critere_age);
+    printf("Saisissez la date du jour au format JJ/MM/AAAA : ");
+    scanf("%d/%d/%d",&j,&m,&a);
     for(int i=0;i<taille_tab;i++){
         int jour, mois, annee,age;
         int validation=1;
         sscanf(tab[i].date_naissance, "%d/%d/%d", &jour, &mois, &annee);
-        age=2025-annee;
+        if (j>=jour && m>=mois){
+            age=a-annee;
+        }
+        else{
+            age = a-1-annee;
+        }
         if (age!=critere_age || strlen(tab[i].date_naissance)==0){
             validation=0;
         }
@@ -654,11 +647,12 @@ void sauvegarde(FILE* annuaire, CLIENT tab[taille_tab]){
     fclose(annuaire_sauvegarde);
     remove("annuaire_exemple.csv");//supprime l'annuaire de depart
     rename("annuaire_sauvegarde.csv","annuaire_exemple.csv");//renomme l'annuaire avec les modifications sous le nom de l'annuaire de depart
-    fopen(chemin,"a+");//ré-ouverture du nouvel annuaire pour pouvoir enchainer les fonctions
+    fopen(chemin,"a+");//re-ouverture du nouvel annuaire pour pouvoir enchainer les fonctions
 }
 
 void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){
     char tel_a_rechercher[50];
+    fflush(stdin);
     printf("Entrez le numero de telephone du client a modifier : ");
     fgets(tel_a_rechercher,50,stdin);
     retrait_retour_ligne(tel_a_rechercher);

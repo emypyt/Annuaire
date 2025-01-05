@@ -96,7 +96,7 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    // appel de la fonction
+                    modification_client(annuaire,tab);
                     break;
 
                 case 0:
@@ -223,7 +223,7 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    filtre(annuaire,tab);// appel de la fonction
+                    filtre(annuaire,tab);
                     break;
 
                 case 0:
