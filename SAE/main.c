@@ -15,9 +15,8 @@ int main(){
         perror("fopen");
         exit(EXIT_FAILURE);
     }
-    extrait_donnees(annuaire,tab);//a laisser, elle nous sert pour toutes les fonctions principales, ca permet de nous en servir qu'une seule fois
+    extrait_donnees(annuaire,tab);
     // MENU
-    //choix ne repasse jamais a 0 ? Meme si ça fonctionne, je trouve cela etrange
     int choix = -1, choix_modif, choix_affichage, choix_verif, choix_sauvegarde; //on initialise choix a -1 pour pouvoir rentrer dans la boucle
     printf("Bonjour !\n");
     while(choix != 0){
@@ -33,15 +32,15 @@ int main(){
 
         switch(choix){ //tests du choix
         case 0: //si l'utilisateur decide de quitter
-            printf("Vous avez choisi de quitter, etes-vous surs ?\n");
-            printf("1. Oui\n");
+            printf("Vous avez choisi de quitter, etes-vous sur(e) ?\n");
             printf("0. Non\n");
+            printf("1. Oui\n");
             printf("Saisissez le numero correspondant a votre choix : \n");
             scanf("%d", &choix_verif);
 
             switch(choix_verif){ //tests de verification du choix
             case 1:
-                //choix=0;// on ne devrait pas en mettre un ici par securite ?
+                choix=0;
                 break;
 
             case 0:
@@ -67,9 +66,9 @@ int main(){
 
             switch(choix_modif){ //tests du choix
             case 1: //si l'utilisateur a choisi d'ajouter un client
-                printf("Vous avez choisi d'ajouter un client, etes-vous surs ?\n");
-                printf("1. Oui\n");
+                printf("Vous avez choisi d'ajouter un client, etes-vous sur(e) ?\n");
                 printf("0. Non\n");
+                printf("1. Oui\n");
                 printf("Saisissez le numero correspondant a votre choix : \n");
                 scanf("%d", &choix_verif);
 
@@ -88,9 +87,9 @@ int main(){
                 break;
 
             case 2: //si l'utilisateur a choisi de modifier un client
-                printf("Vous avez choisi de modifier les donnees d'un client, etes-vous surs ?\n");
-                printf("1. Oui\n");
+                printf("Vous avez choisi de modifier les donnees d'un client, etes-vous sur(e) ?\n");
                 printf("0. Non\n");
+                printf("1. Oui\n");
                 printf("Saisissez le numero correspondant a votre choix : \n");
                 scanf("%d", &choix_verif);
 
@@ -109,9 +108,9 @@ int main(){
                 break;
 
             case 3: //si l'utilisateur a choisi de supprimer un client
-                printf("Vous avez choisi de supprimer un client, etes-vous surs ?\n");
-                printf("1. Oui\n");
+                printf("Vous avez choisi de supprimer un client, etes-vous sur(e) ?\n");
                 printf("0. Non\n");
+                printf("1. Oui\n");
                 printf("Saisissez le numero correspondant a votre choix : \n");
                 scanf("%d", &choix_verif);
 
@@ -142,7 +141,7 @@ int main(){
             printf("Vous avez choisi d'afficher les donnees du fichier.\n");
             printf("Que souhaitez-vous afficher ?\n");
             printf("1. La liste de tous les clients (avec la possibilite d'y effectuer un tri)\n");
-            printf("2. Toutes les donnees d'un client a partir de son nom, son prenom et son numero de telephone ou son adresse mel.\n"); // a modifier en fonction de ce qui a été compris;
+            printf("2. Toutes les donnees d'un client a partir de son nom, son prenom et son numero de telephone ou son adresse mel.\n");
             printf("3. Le nombre et de la liste de tous les clients pour lesquels des donnees sont manquantes dans l'annuaire.\n");
             printf("4. La liste des clients repondant a un filtre et un critere donnes. (Un filtre sur le nom, le prenom, la profession, le code postal, l'age)\n");
             printf("5. Revenir au menu princial.\n");
@@ -152,9 +151,9 @@ int main(){
 
             switch(choix_affichage){ // tests du choix
             case 1:
-                printf("Vous avez choisi d'afficher tous les clients, etes-vous surs ?\n");
-                printf("1. Oui\n");
+                printf("Vous avez choisi d'afficher tous les clients, etes-vous sur(e) ?\n");
                 printf("0. Non\n");
+                printf("1. Oui\n");
                 printf("Saisissez le numero correspondant a votre choix : \n");
                 scanf("%d", &choix_verif);
 
@@ -174,9 +173,9 @@ int main(){
                 break;
 
             case 2: // si l'utilisateur a choisi d'afficher toutes les donnees d'un client
-                printf("Vous avez choisi d'afficher toutes les donnees d'un client grace a des facteurs d'identification, etes-vous surs ?\n");
-                printf("1. Oui\n");
+                printf("Vous avez choisi d'afficher toutes les donnees d'un client grace a des facteurs d'identification, etes-vous sur(e) ?\n");
                 printf("0. Non\n");
+                printf("1. Oui\n");
                 printf("Saisissez le numero correspondant a votre choix : \n");
                 scanf("%d", &choix_verif);
 
@@ -194,9 +193,9 @@ int main(){
 
                 break;
             case 3: // si l'utilisateur a choisi d'afficher les clients avec des donnees manquantes
-                printf("Vous avez choisi d'afficher le nombre et de la liste de tous les clients ayant des donnees manquantes, etes-vous surs ?\n");
-                printf("1. Oui\n");
+                printf("Vous avez choisi d'afficher le nombre et de la liste de tous les clients ayant des donnees manquantes, etes-vous sur(e) ?\n");
                 printf("0. Non\n");
+                printf("1. Oui\n");
                 printf("Saisissez le numero correspondant a votre choix : \n");
                 scanf("%d", &choix_verif);
 
@@ -215,9 +214,9 @@ int main(){
                 break;
 
             case 4: //si la personne veut afficher avec des filtres
-                printf("Vous avez choisi d'afficher la liste des clients répondant a un filtre et un critere donnes, etes-vous surs ?\n");
-                printf("1. Oui\n");
+                printf("Vous avez choisi d'afficher la liste des clients repondant a un filtre et un critere donnes, etes-vous sur(e) ?\n");
                 printf("0. Non\n");
+                printf("1. Oui\n");
                 printf("Saisissez le numero correspondant a votre choix : \n");
                 scanf("%d", &choix_verif);
 
@@ -246,8 +245,8 @@ int main(){
 
         case 3:// si la personne veut sauvegarder le fichier
             printf("Vous avez choisi de sauvegarder le fichier. Etes-vous sur(e) de votre choix ?\n");
-            printf("1. Oui\n");
             printf("0. Non\n");
+            printf("1. Oui\n");
             printf("Saisissez le numero correspondant a votre choix : \n");
             scanf("%d",&choix_sauvegarde);
             switch(choix_sauvegarde){
