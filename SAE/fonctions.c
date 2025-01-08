@@ -103,21 +103,18 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
     scanf("%d/%d/%d", &jour, &mois, &annee);
 
     for(int k = 0; k<taille_tab; k++){
-        if(tab[k].date_naissance[0] != '\0'){
-            age_client(tab, jour, mois, annee);
-        }
-        else{
-            tab[k].age = 0;
-        }
+        age_client(tab, jour, mois, annee);
     }
 }
 
 void age_client(CLIENT tab[taille_tab], int j, int m, int a){
-
     for(int i=0;i<taille_tab;i++){
         int jour, mois, annee,age;
         sscanf(tab[i].date_naissance, "%d/%d/%d", &jour, &mois, &annee);
-        if (j>=jour && m>=mois){
+        if (tab[i].date_naissance[0] == '\0'){
+            age=0;
+        }
+        else if (j>=jour && m>=mois){
             age=a-annee;
         }
         else{
@@ -155,7 +152,7 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
     retrait_retour_ligne(nv_nom);
     strcpy(tab[5000].nom,nv_nom);
 
-    printf("Entrez une ville : ");
+    printf("Entrez une ville (facultatif) : ");
     char nv_ville[50];
     fgets(nv_ville, 50, stdin);
     retrait_retour_ligne(nv_ville);
@@ -167,10 +164,20 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
     retrait_retour_ligne(nv_cp);
     strcpy(tab[5000].cp,nv_cp);
 
-    printf("Entrez un numero de telephone, points compris (obligatoire) : ");
     char nv_tel[50];
-    fgets(nv_tel, 50, stdin);
-    retrait_retour_ligne(nv_tel);
+    int num_valide;
+    do{
+        num_valide=1;
+        printf("Entrez un numero de telephone (points compris, obligatoire) : ");
+        fgets(nv_tel, 50, stdin);
+        retrait_retour_ligne(nv_tel);
+        for (int j=0;j<taille_tab;j++){
+            if(strcmp(tab[j].telephone,nv_tel)==0){
+                num_valide=0;
+                printf("Ce numero est deja enregistre.");
+            }
+        }
+    }while(num_valide!=1);
     strcpy(tab[5000].telephone,nv_tel);
 
     printf("Entrez une adresse mail (facultatif) : ");
@@ -197,7 +204,7 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
 }
 
 void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
-    int nb_clients = taille_tab;
+    int nb_clients = taille_tab+1;
     int trouve = 0;
     char tel_recherche[50];
     printf("Saisir le numero de telephone du client, points compris : ");
@@ -261,7 +268,6 @@ void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
             printf("adresse mel : %s\n", tab[i].adresse_mel);
             printf("profession : %s\n", tab[i].profession);
             printf("age : %d\n",tab[i].age);
-            printf("date naissance : %s\n",tab[i].date_naissance);
             printf("\n");
         }
     }
@@ -694,7 +700,7 @@ void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){
         int num_valide;
         do{
             num_valide=1;
-            printf("Entrez un numero de telephone : ");
+            printf("Entrez un numero de telephone (points compris) : ");
             fgets(nv_tel, 50, stdin);
             retrait_retour_ligne(nv_tel);
             for (int j=0;j<taille_tab;j++){

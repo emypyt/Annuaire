@@ -17,6 +17,7 @@ int main(){
     }
     extrait_donnees(annuaire,tab);
     // MENU
+
     int choix = -1, choix_modif, choix_affichage, choix_verif, choix_sauvegarde; //on initialise choix a -1 pour pouvoir rentrer dans la boucle
     printf("Bonjour !\n");
     while(choix != 0){
@@ -252,7 +253,7 @@ int main(){
             switch(choix_sauvegarde){
             case 1:
                 sauvegarde(annuaire,tab);
-                printf("Fichier suavegarde avec succes.");
+                printf("Fichier sauvegarde avec succes.");
                 break;
             case 0:
                 break;
@@ -266,6 +267,7 @@ int main(){
     }
     printf("\n");
     printf("Merci, a bientot.\n");
+
 
     fclose(annuaire);
     return EXIT_SUCCESS;

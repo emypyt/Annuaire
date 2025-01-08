@@ -40,6 +40,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]) ; //emy
  */
 void age_client(CLIENT tab[taille_tab], int j, int m, int a);//emy et selena
 
+
 /**
  * @param[in] : chaine : char*
  * @post : supprime le caractere '\n' de fin de chaine
