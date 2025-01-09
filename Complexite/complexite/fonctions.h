@@ -71,30 +71,35 @@ void affichage_client(FILE* annuaire,int ligne, CLIENT tab[taille_tab]); //emy
 /**
  * @param[in] : ligne : int
  *              tab : [CLIENT]
- * @post : trie tous les clients de tab dans l'ordre alphabetique des noms, en placant les clients n'ayant pas de nom en tete de liste
+ * @return op_elem : int
+ * @post : trie tous les clients de tab dans l'ordre alphabetique des noms,
+        en placant les clients n'ayant pas de nom en tete de liste et renvoie le nombre d'operations elementaires
  */
-void tri_selection_nom(int ligne, CLIENT tab[taille_tab]); //emy
+int tri_selection_nom(int ligne, CLIENT tab[taille_tab]); //emy
 
 /**
  * @param[in] : ligne : int
  *              tab : [CLIENT]
- * @post : trie tous les clients de tab dans l'ordre croissant des codes postaux, en placant les clients n'ayant pas de code postal en tete de liste
+ * @return op_elem : int
+ * @post : trie tous les clients de tab dans l'ordre croissant des codes postaux, en placant les clients n'ayant pas de code postal en tete de liste et renvoie le nombre d'operations elementaires
  */
-void tri_selection_cp(int ligne, CLIENT tab[taille_tab]); //emy
+int tri_selection_cp(int ligne, CLIENT tab[taille_tab]); //emy
 
 /**
  * @param[in] : ligne : int
  *              tab : [CLIENT]
- * @post : trie tous les clients de tab dans l'ordre alphabetique des professions, en placant les clients n'ayant pas de profession en tete de liste
+ * @return op_elem : int
+ * @post : trie tous les clients de tab dans l'ordre alphabetique des professions, en placant les clients n'ayant pas de profession en tete de liste et renvoie le nombre d'operations elementaires
  */
-void tri_selection_profession(int ligne, CLIENT tab[taille_tab]); //emy
+int tri_selection_profession(int ligne, CLIENT tab[taille_tab]); //emy
 
 /**
  * @param[in] : ligne : int
  *              tab : [CLIENT]
- * @post : trie tous les clients de tab dans l'ordre croissant des ages, en placant les clients n'ayant pas de date de naissance en tete de liste
+ * @return op_elem : int
+ * @post : trie tous les clients de tab dans l'ordre croissant des ages, en placant les clients n'ayant pas de date de naissance en tete de liste et renvoie le nombre d'operations elementaires
  */
-void tri_selection_naissance(int ligne, CLIENT tab[taille_tab]); //emy
+int tri_selection_naissance(int ligne, CLIENT tab[taille_tab]); //emy
 
 /**
  * @param[in] : date : char*
@@ -107,7 +112,8 @@ int convertir_date(char* date); //emy
  * @param[in] : annuaire : FILE*
  *              ligne : int
  *                   tab : [CLIENT]
- * @post : recherche et affiche les donnees d'un client a partir de son nom, son prenom, son numero de telephone ou son adresse mail
+ * @post : recherche et affiche les donnees d'un client
+    a partir de son nom, son prenom, son numero de telephone ou son adresse mail
  */
 void affichage_nom_prenom_tel_mail(FILE* annuaire, int ligne, CLIENT tab[taille_tab]); //selena
 
@@ -167,7 +173,8 @@ void filtre_age(int ligne, CLIENT tab[taille_tab],char critere[50]); //selena
  * @param[in] : annuaire : FILE*
  *              ligne : int
  *                   tab : [CLIENT]
- * @post : affiche le nombre et la liste de tous les clients pour lesquels des donnees sont manquantes dans l'annuaire
+ * @post : affiche le nombre et la liste de tous les clients pour
+    lesquels des donnees sont manquantes dans l'annuaire
  */
 void affiche_manquants(FILE* annuaire, int ligne, CLIENT tab[taille_tab]); //emy
 

@@ -164,7 +164,7 @@ void affichage_client(FILE* annuaire,int ligne, CLIENT tab[taille_tab]){ //emy
     if(numero == 0 || numero == 1 || numero == 2 || numero == 3 || numero == 4){ // si le numero correspond a un tri
         if(numero == 1){
             printf("Les clients n'ayant pas de nom de famille sont affiches en premier.");
-            tri_selection_nom(ligne, tab);
+            op_elem+=tri_selection_nom(ligne, tab);
             op_elem+=2;
         }
         else if(numero == 2){
@@ -207,7 +207,7 @@ void affichage_client(FILE* annuaire,int ligne, CLIENT tab[taille_tab]){ //emy
     printf("%d operations elementaires",op_elem);
 }
 
-void tri_selection_nom(int ligne, CLIENT tab[taille_tab]){ //emy
+int tri_selection_nom(int ligne, CLIENT tab[taille_tab]){ //emy
     int deb = 0, fin = ligne - 1, ind;
     int op_elem = 3;
     char pp[50];
@@ -235,7 +235,8 @@ void tri_selection_nom(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem+=8;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    return op_elem;
+    //printf("%d + ",op_elem);
 }
 
 void tri_selection_cp(int ligne, CLIENT tab[taille_tab]){ //emy
@@ -266,7 +267,7 @@ void tri_selection_cp(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem+=8;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    printf("%d + ",op_elem);
 }
 
 void tri_selection_profession(int ligne, CLIENT tab[taille_tab]){ //emy
@@ -297,7 +298,7 @@ void tri_selection_profession(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem+=8;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    printf("%d + ",op_elem);
 }
 
 void tri_selection_naissance(int ligne, CLIENT tab[taille_tab]){ //emy
@@ -329,7 +330,7 @@ void tri_selection_naissance(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem+=8;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    printf("%d + ",op_elem);
 }
 
 int convertir_date(char* date){
@@ -479,7 +480,7 @@ void filtre_nom(int ligne, CLIENT tab[taille_tab],char critere[50],int position)
         op_elem++;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    printf("%d + ",op_elem);
 }
 
 void filtre_prenom(int ligne, CLIENT tab[taille_tab],char critere[50],int position){ //selena
@@ -526,7 +527,7 @@ void filtre_prenom(int ligne, CLIENT tab[taille_tab],char critere[50],int positi
         op_elem++;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    printf("%d + ",op_elem);
 }
 
 void filtre_profession(int ligne, CLIENT tab[taille_tab],char critere[50],int position){ //selena
@@ -573,7 +574,7 @@ void filtre_profession(int ligne, CLIENT tab[taille_tab],char critere[50],int po
         op_elem++;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    printf("%d + ",op_elem);
 }
 
 void filtre_cp(int ligne, CLIENT tab[taille_tab],char critere[50],int position){ //selena
@@ -620,7 +621,7 @@ void filtre_cp(int ligne, CLIENT tab[taille_tab],char critere[50],int position){
         op_elem++;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    printf("%d + ",op_elem);
 }
 
 void filtre_age(int ligne, CLIENT tab[taille_tab],char critere[50]){ //selena
@@ -651,7 +652,7 @@ void filtre_age(int ligne, CLIENT tab[taille_tab],char critere[50]){ //selena
         op_elem++;
     }
     op_elem++;
-    printf("%d operations elementaires",op_elem);
+    printf("%d + ",op_elem);
 }
 
 
