@@ -5,19 +5,19 @@
 #include "fonctions.h"
 
 #define chemin "annuaire_exemple.csv"
-#define taille_tab 5000
+#define taille_tab 5100
 
 int main(){
-    CLIENT tab[taille_tab];
     FILE * annuaire = fopen(chemin, "a+");
     if (annuaire == NULL ){
         printf("Echec ouverture fichier \n");
         perror("fopen");
         exit(EXIT_FAILURE);
     }
-    extrait_donnees(annuaire,tab);
+    CLIENT tab[taille_tab];
+    extrait_donnees(annuaire, tab);
+    int nb_lignes = nombre_lignes(tab);
     // MENU
-
     int choix = -1, choix_modif, choix_affichage, choix_verif, choix_sauvegarde; //on initialise choix a -1 pour pouvoir rentrer dans la boucle
     printf("Bonjour !\n");
     while(choix != 0){
@@ -75,7 +75,8 @@ int main(){
 
                 switch(choix_verif){ //tests de verification du choix
                 case 1:
-                    ajout_client(annuaire, tab);
+                    ajout_client(annuaire,nb_lignes, tab);
+                    nb_lignes++;
                     break;
 
                 case 0:
@@ -96,7 +97,7 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    modification_client(annuaire,tab);
+                    modification_client(annuaire,nb_lignes,tab);
                     break;
 
                 case 0:
@@ -117,7 +118,8 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    suppression_client(annuaire, tab);
+                    suppression_client(annuaire,nb_lignes, tab);
+                    nb_lignes--;
                     break;
 
                 case 0:
@@ -160,7 +162,7 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    affichage_client(annuaire, tab);
+                    affichage_client(annuaire,nb_lignes, tab);
                     break;
 
                 case 0:
@@ -182,7 +184,7 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    affichage_nom_prenom_tel_mail(annuaire, tab);
+                    affichage_nom_prenom_tel_mail(annuaire,nb_lignes,tab);
                     break;
 
                 case 0:
@@ -202,7 +204,7 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    affiche_manquants(annuaire, tab);
+                    affiche_manquants(annuaire,nb_lignes, tab);
                     break;
 
                 case 0:
@@ -223,7 +225,7 @@ int main(){
 
                 switch(choix_verif){ //tests de verification choix
                 case 1:
-                    filtre(annuaire,tab);
+                    filtre(annuaire,nb_lignes,tab);
                     break;
 
                 case 0:
@@ -252,7 +254,7 @@ int main(){
             scanf("%d",&choix_sauvegarde);
             switch(choix_sauvegarde){
             case 1:
-                sauvegarde(annuaire,tab);
+                sauvegarde(annuaire,nb_lignes,tab);
                 printf("Fichier sauvegarde avec succes.");
                 break;
             case 0:
@@ -267,7 +269,6 @@ int main(){
     }
     printf("\n");
     printf("Merci, a bientot.\n");
-
 
     fclose(annuaire);
     return EXIT_SUCCESS;

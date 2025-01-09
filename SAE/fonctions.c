@@ -5,10 +5,10 @@
 #include "fonctions.h"
 
 #define chemin "annuaire_exemple.csv"
-#define taille_tab 5000
+#define taille_tab 5100
 
 
-void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
+void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){ //emy
     int j = 0;
     int i = 0;
     char carac = fgetc(annuaire);
@@ -107,7 +107,7 @@ void extrait_donnees(FILE* annuaire, CLIENT tab[taille_tab]){
     }
 }
 
-void age_client(CLIENT tab[taille_tab], int j, int m, int a){
+void age_client(CLIENT tab[taille_tab], int j, int m, int a){//emy et selena
     for(int i=0;i<taille_tab;i++){
         int jour, mois, annee,age;
         sscanf(tab[i].date_naissance, "%d/%d/%d", &jour, &mois, &annee);
@@ -124,6 +124,16 @@ void age_client(CLIENT tab[taille_tab], int j, int m, int a){
     }
 }
 
+int nombre_lignes(CLIENT tab[taille_tab]){
+    int nb_lignes=0;
+    int i=0;
+    while (strlen(tab[i].telephone)!=0){
+        i++;
+        nb_lignes++;
+    }
+    return nb_lignes;
+}
+
 void retrait_retour_ligne(char* chaine){
     int taille = strlen(chaine);
     if(taille > 0 && chaine[taille-1] == '\n'){
@@ -138,31 +148,31 @@ void ajout_retour_ligne(char* chaine){
     }
 }
 
-void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
+void ajout_client(FILE* annuaire, int ligne, CLIENT tab[taille_tab]){ //emy et selena
     printf("Vous avez choisi d'enregistrer un nouveau client, saisissez un champ puis appuyez sur la touche Entree afin de passer au champ d'apres. \nEntrez un prenom (facultatif) : ");
     char nv_prenom[50];
     fflush(stdin); //il faut vider le tampon d'ecriture
     fgets(nv_prenom, 50, stdin);
     retrait_retour_ligne(nv_prenom); // pour eviter d'avoir un retour a la ligne
-    strcpy(tab[5000].prenom,nv_prenom);
+    strcpy(tab[ligne].prenom,nv_prenom);
 
     printf("Entrez un nom (facultatif) : ");
     char nv_nom[50];
     fgets(nv_nom, 50, stdin);
     retrait_retour_ligne(nv_nom);
-    strcpy(tab[5000].nom,nv_nom);
+    strcpy(tab[ligne].nom,nv_nom);
 
     printf("Entrez une ville (facultatif) : ");
     char nv_ville[50];
     fgets(nv_ville, 50, stdin);
     retrait_retour_ligne(nv_ville);
-    strcpy(tab[5000].ville,nv_ville);
+    strcpy(tab[ligne].ville,nv_ville);
 
     printf("Entrez un code postal (facultatif) : ");
     char nv_cp[50];
     fgets(nv_cp, 50, stdin);
     retrait_retour_ligne(nv_cp);
-    strcpy(tab[5000].cp,nv_cp);
+    strcpy(tab[ligne].cp,nv_cp);
 
     char nv_tel[50];
     int num_valide;
@@ -171,40 +181,40 @@ void ajout_client(FILE* annuaire,CLIENT tab[taille_tab]){
         printf("Entrez un numero de telephone (points compris, obligatoire) : ");
         fgets(nv_tel, 50, stdin);
         retrait_retour_ligne(nv_tel);
-        for (int j=0;j<taille_tab;j++){
+        for (int j=0;j<ligne;j++){
             if(strcmp(tab[j].telephone,nv_tel)==0){
                 num_valide=0;
                 printf("Ce numero est deja enregistre.");
             }
         }
     }while(num_valide!=1);
-    strcpy(tab[5000].telephone,nv_tel);
+    strcpy(tab[ligne].telephone,nv_tel);
 
     printf("Entrez une adresse mail (facultatif) : ");
     char nv_mail[50];
     fgets(nv_mail, 50, stdin);
     retrait_retour_ligne(nv_mail);
-    strcpy(tab[5000].adresse_mel,nv_mail);
+    strcpy(tab[ligne].adresse_mel,nv_mail);
 
     printf("Entrez une profession (facultatif) : ");
     char nv_profession[50];
     fgets(nv_profession, 50, stdin);
     retrait_retour_ligne(nv_profession);
-    strcpy(tab[5000].profession,nv_profession);
+    strcpy(tab[ligne].profession,nv_profession);
 
     printf("Entrez une date de naissance au format JJ/MM/AAAA (facultatif) : ");
     char nv_naissance[50];
     fgets(nv_naissance, 50, stdin);
     retrait_retour_ligne(nv_naissance);
 
-    strcpy(tab[5000].date_naissance,nv_naissance);
+    strcpy(tab[ligne].date_naissance,nv_naissance);
     ajout_retour_ligne(nv_naissance);
 
     fprintf(annuaire, "%s,%s,%s %s,%s,%s,%s,%s", nv_prenom, nv_nom, nv_ville, nv_cp, nv_tel, nv_mail, nv_profession, nv_naissance);
 }
 
-void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
-    int nb_clients = taille_tab+1;
+void suppression_client(FILE* annuaire, int ligne, CLIENT tab[taille_tab]){ //emy
+    int nb_clients = ligne;
     int trouve = 0;
     char tel_recherche[50];
     printf("Saisir le numero de telephone du client, points compris : ");
@@ -218,7 +228,7 @@ void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
                 tab[j] = tab[j + 1];
             }
             nb_clients--; //car on a supprime un client
-            sauvegarde(annuaire, tab); //modifie aussi dans l'annuaire
+            sauvegarde(annuaire, ligne-1, tab); //modifie aussi dans l'annuaire
         }
     }
     if(trouve == 1){
@@ -229,7 +239,7 @@ void suppression_client(FILE* annuaire, CLIENT tab[taille_tab]){
     }
 }
 
-void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
+void affichage_client(FILE* annuaire,int ligne, CLIENT tab[taille_tab]){ //emy
     int numero;
     printf("Vous avez choisi d'afficher la liste des donnees de tous les clients.\n");
     printf("0. Pas de tri\n");
@@ -244,21 +254,21 @@ void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
     if(numero == 0 || numero == 1 || numero == 2 || numero == 3 || numero == 4){ // si le numero correspond a un tri
         if(numero == 1){
             printf("Les clients n'ayant pas de nom de famille sont affiches en premier.");
-            tri_selection_nom(tab);
+            tri_selection_nom(ligne, tab);
         }
         else if(numero == 2){
             printf("Les clients n'ayant pas de code postal sont affiches en premier.");
-            tri_selection_cp(tab);
+            tri_selection_cp(ligne, tab);
         }
         else if(numero == 3){
             printf("Les clients n'ayant pas de profession sont affiches en premier.");
-            tri_selection_profession(tab);
+            tri_selection_profession(ligne, tab);
         }
         else if(numero == 4){
             printf("Les clients n'ayant pas de date de naissance sont affiches en dernier.");
-            tri_selection_naissance(tab);
+            tri_selection_naissance(ligne, tab);
         }
-        for(int i = 0; i<taille_tab; i++){
+        for(int i = 0; i<ligne; i++){
             printf("client numero %d :\n", i+1);
             printf("prenom : %s\n", tab[i].prenom);
             printf("nom : %s\n", tab[i].nom);
@@ -277,8 +287,8 @@ void affichage_client(FILE* annuaire, CLIENT tab[taille_tab]){
 
 }
 
-void tri_selection_nom(CLIENT tab[taille_tab]){
-    int deb = 0, fin = taille_tab - 1, ind;
+void tri_selection_nom(int ligne, CLIENT tab[taille_tab]){ //emy
+    int deb = 0, fin = ligne - 1, ind;
     char pp[50];
     CLIENT temp;
 
@@ -299,8 +309,8 @@ void tri_selection_nom(CLIENT tab[taille_tab]){
     }
 }
 
-void tri_selection_cp(CLIENT tab[taille_tab]){
-    int deb = 0, fin = taille_tab - 1, ind;
+void tri_selection_cp(int ligne, CLIENT tab[taille_tab]){ //emy
+    int deb = 0, fin = ligne - 1, ind;
     char pp[50];
     CLIENT temp;
 
@@ -321,8 +331,8 @@ void tri_selection_cp(CLIENT tab[taille_tab]){
     }
 }
 
-void tri_selection_profession(CLIENT tab[taille_tab]){
-    int deb = 0, fin = taille_tab - 1, ind;
+void tri_selection_profession(int ligne, CLIENT tab[taille_tab]){ //emy
+    int deb = 0, fin = ligne - 1, ind;
     char pp[50];
     CLIENT temp;
 
@@ -343,8 +353,8 @@ void tri_selection_profession(CLIENT tab[taille_tab]){
     }
 }
 
-void tri_selection_naissance(CLIENT tab[taille_tab]){
-    int deb = 0, fin = taille_tab - 1, ind, pg, date; //la date la plus grande correspond a la personne la plus petite
+void tri_selection_naissance(int ligne, CLIENT tab[taille_tab]){ //emy
+    int deb = 0, fin = ligne - 1, ind, pg, date; //la date la plus grande correspond a la personne la plus petite
     CLIENT temp;
 
     while(deb < fin){
@@ -377,7 +387,7 @@ int convertir_date(char* date){
 }
 
 
-void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
+void affichage_nom_prenom_tel_mail(FILE* annuaire, int ligne, CLIENT tab[taille_tab]){ //selena
     char nom[50],prenom[50],tel[50],mail[50];
     fflush(stdin);
     printf("Entrez le numero de telephone (points compris) d'un client : ");
@@ -396,7 +406,7 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
     fgets(mail, 50, stdin);
     retrait_retour_ligne(mail);
 
-    for(int i=0;i<taille_tab;i++){
+    for(int i=0;i<ligne;i++){
         if(strcmp(tel,tab[i].telephone)==0 && (stricmp(prenom,"")==0 || stricmp(prenom,tab[i].prenom)==0) && (stricmp(nom,"")==0 || stricmp(nom,tab[i].nom)==0)&& (stricmp(mail,"")==0 || stricmp(mail,tab[i].adresse_mel)==0)){
             printf("prenom : %s\n", tab[i].prenom);
             printf("nom : %s\n", tab[i].nom);
@@ -414,7 +424,7 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire,CLIENT tab[taille_tab]){
     }
 }
 
-void filtre(FILE* annuaire,CLIENT tab[taille_tab]){
+void filtre(FILE* annuaire, int ligne, CLIENT tab[taille_tab]){ //selena
     char filtre[20],critere[50];
     fflush(stdin);
     printf("Choisissez votre filtre entre le nom, le prenom, la profession, le code postal et l'age : ");
@@ -427,33 +437,33 @@ void filtre(FILE* annuaire,CLIENT tab[taille_tab]){
         int pos;
         printf("A quelle position dans le filtre votre motif commence-t-il ? ");
         scanf("%d",&pos);
-        filtre_nom(tab,critere,pos);
+        filtre_nom(ligne,tab,critere,pos);
     }
     else if (stricmp(filtre,"prenom")==0){
         int pos;
         printf("A quelle position dans le filtre votre motif commence-t-il ? ");
         scanf("%d",&pos);
-        filtre_prenom(tab,critere,pos);
+        filtre_prenom(ligne,tab,critere,pos);
     }
     else if (stricmp(filtre,"profession")==0){
         int pos;
         printf("A quelle position dans le filtre votre motif commence-t-il ? ");
         scanf("%d",&pos);
-        filtre_profession(tab,critere,pos);
+        filtre_profession(ligne,tab,critere,pos);
     }
     else if (stricmp(filtre,"code postal")==0){
         int pos;
         printf("A quelle position dans le filtre votre motif commence-t-il ? ");
         scanf("%d",&pos);
-        filtre_cp(tab,critere,pos);
+        filtre_cp(ligne,tab,critere,pos);
     }
     else if (stricmp(filtre,"age")==0){
-        filtre_age(tab,critere);
+        filtre_age(ligne,tab,critere);
     }
 }
 
-void filtre_nom(CLIENT tab[taille_tab],char critere[50],int position){
-    for(int i=0;i<taille_tab;i++){
+void filtre_nom(int ligne, CLIENT tab[taille_tab],char critere[50],int position){ //selena
+    for(int i=0;i<ligne;i++){
         int j=position-1;
         int ind_critere=0;
         int validation=1;
@@ -485,8 +495,8 @@ void filtre_nom(CLIENT tab[taille_tab],char critere[50],int position){
     }
 }
 
-void filtre_prenom(CLIENT tab[taille_tab],char critere[50],int position){
-    for(int i=0;i<taille_tab;i++){
+void filtre_prenom(int ligne, CLIENT tab[taille_tab],char critere[50],int position){ //selena
+    for(int i=0;i<ligne;i++){
         int j=position-1;
         int ind_critere=0;
         int validation=1;
@@ -518,8 +528,8 @@ void filtre_prenom(CLIENT tab[taille_tab],char critere[50],int position){
     }
 }
 
-void filtre_profession(CLIENT tab[taille_tab],char critere[50],int position){
-    for(int i=0;i<taille_tab;i++){
+void filtre_profession(int ligne, CLIENT tab[taille_tab],char critere[50],int position){ //selena
+    for(int i=0;i<ligne;i++){
         int j=position-1;
         int ind_critere=0;
         int validation=1;
@@ -551,8 +561,8 @@ void filtre_profession(CLIENT tab[taille_tab],char critere[50],int position){
     }
 }
 
-void filtre_cp(CLIENT tab[taille_tab],char critere[50],int position){
-    for(int i=0;i<taille_tab;i++){
+void filtre_cp(int ligne, CLIENT tab[taille_tab],char critere[50],int position){ //selena
+    for(int i=0;i<ligne;i++){
         int j=position-1;
         int ind_critere=0;
         int validation=1;
@@ -584,7 +594,7 @@ void filtre_cp(CLIENT tab[taille_tab],char critere[50],int position){
     }
 }
 
-void filtre_age(CLIENT tab[taille_tab],char critere[50]){
+void filtre_age(int ligne, CLIENT tab[taille_tab],char critere[50]){ //selena
     int critere_age;
     sscanf(critere,"%d",&critere_age);
     for(int i=0;i<taille_tab;i++){
@@ -607,9 +617,9 @@ void filtre_age(CLIENT tab[taille_tab],char critere[50]){
 }
 
 
-void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){
+void affiche_manquants(FILE* annuaire, int ligne, CLIENT tab[taille_tab]){ //emy
     int compteur = 0;
-    for(int i = 0; i<taille_tab; i++){
+    for(int i = 0; i<ligne; i++){
         if (strlen(tab[i].prenom) == 0 || strlen(tab[i].nom) == 0 || strlen(tab[i].ville) == 0 ||
             strlen(tab[i].cp) == 0 || strlen(tab[i].telephone) == 0 || strlen(tab[i].adresse_mel) == 0 ||
             strlen(tab[i].profession) == 0 || strlen(tab[i].date_naissance) == 0) {
@@ -630,14 +640,14 @@ void affiche_manquants(FILE* annuaire, CLIENT tab[taille_tab]){
     printf("nombre de clients pour lesquels les donnees sont manquantes : %d\n", compteur);
 }
 
-void sauvegarde(FILE* annuaire, CLIENT tab[taille_tab]){
+void sauvegarde(FILE* annuaire,int ligne_fin,CLIENT tab[taille_tab]){//selena
     FILE * annuaire_sauvegarde = fopen("annuaire_sauvegarde.csv", "a+");//creation d'un annuaire temporaire
     if (annuaire_sauvegarde == NULL ){
         printf("Echec creation fichier \n");
         perror("fopen");
         exit(EXIT_FAILURE);
     }
-    for (int i=0;i<taille_tab;i++){//ecrit toutes les modifications du tableau dans l'annuaire temporaire
+    for (int i=0;i<ligne_fin;i++){//ecrit toutes les modifications du tableau dans l'annuaire temporaire
         if(strcmp(tab[i].ville,"")==0||strcmp(tab[i].cp,"")==0){
             fprintf(annuaire_sauvegarde,"%s,%s,%s%s,%s,%s,%s,%s\n",tab[i].prenom,tab[i].nom,tab[i].ville,tab[i].cp,tab[i].telephone,tab[i].adresse_mel,tab[i].profession,tab[i].date_naissance);
         }
@@ -652,14 +662,14 @@ void sauvegarde(FILE* annuaire, CLIENT tab[taille_tab]){
     fopen(chemin,"a+");//re-ouverture du nouvel annuaire pour pouvoir enchainer les fonctions
 }
 
-void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){
+void modification_client(FILE* annuaire, int ligne, CLIENT tab[taille_tab]){ //selena
     char tel_a_rechercher[50];
     fflush(stdin);
     printf("Entrez le numero de telephone (points compris) du client a modifier : ");
     fgets(tel_a_rechercher,50,stdin);
     retrait_retour_ligne(tel_a_rechercher);
     int i=0;
-    while(strcmp(tel_a_rechercher,tab[i].telephone)!=0&&i<taille_tab){
+    while(strcmp(tel_a_rechercher,tab[i].telephone)!=0&&i<ligne){
         i++;
     }
     if(strcmp(tel_a_rechercher,tab[i].telephone)==0){
@@ -703,7 +713,7 @@ void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){
             printf("Entrez un numero de telephone (points compris) : ");
             fgets(nv_tel, 50, stdin);
             retrait_retour_ligne(nv_tel);
-            for (int j=0;j<taille_tab;j++){
+            for (int j=0;j<ligne;j++){
                 if(j!=i&&strcmp(tab[j].telephone,nv_tel)==0){
                     num_valide=0;
                 }
@@ -740,7 +750,7 @@ void modification_client(FILE* annuaire, CLIENT tab[taille_tab]){
         printf("adresse mel : %s\n", tab[i].adresse_mel);
         printf("profession : %s\n", tab[i].profession);
         printf("date naissance : %s\n", tab[i].date_naissance);
-        sauvegarde(annuaire,tab);//modifie aussi dans l'annuaire
+        sauvegarde(annuaire,taille_tab, tab);//modifie aussi dans l'annuaire
     }
 }
 
