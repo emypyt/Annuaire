@@ -64,7 +64,8 @@ void ajout_retour_ligne(char* chaine); //emy
  * @param[in] : annuaire : FILE*
  *              ligne : int
  *                   tab : [CLIENT]
- * @post : affiche la liste des donnees de tous les clients avec la possibilite de trier cette liste sur le nom, le code postal, la profession et la date de naissance
+ * @post : affiche la liste des donnees de tous les clients avec la possibilite de trier
+        cette liste sur le nom, le code postal, la profession et la date de naissance
  */
 void affichage_client(FILE* annuaire,int ligne, CLIENT tab[taille_tab]); //emy
 

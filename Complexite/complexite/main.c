@@ -57,7 +57,7 @@ int main(){
             printf("Que souhaitez-vous afficher ?\n");
             printf("1. La liste de tous les clients (avec la possibilite d'y effectuer un tri)\n");
             printf("2. Toutes les donnees d'un client a partir de son nom, son prenom et son numero de telephone ou son adresse mel.\n");
-            printf("3. Le nombre et de la liste de tous les clients pour lesquels des donnees sont manquantes dans l'annuaire.\n");
+            printf("3. Le nombre et la liste de tous les clients pour lesquels des donnees sont manquantes dans l'annuaire.\n");
             printf("4. La liste des clients repondant a un filtre et un critere donnes. (Un filtre sur le nom, le prenom, la profession, le code postal, l'age)\n");
             printf("5. Revenir au menu princial.\n");
             printf("\n");
