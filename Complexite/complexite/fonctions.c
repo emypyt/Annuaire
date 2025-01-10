@@ -160,27 +160,26 @@ void affichage_client(FILE* annuaire,int ligne, CLIENT tab[taille_tab]){ //emy
     printf("4. Tri sur la date de naissance, du plus jeune au plus age\n");
     printf("Saisissez le numero correspondant au tri : ");
     scanf("%d", &numero);
-    op_elem+=8;
     if(numero == 0 || numero == 1 || numero == 2 || numero == 3 || numero == 4){ // si le numero correspond a un tri
         if(numero == 1){
             printf("Les clients n'ayant pas de nom de famille sont affiches en premier.");
             op_elem+=tri_selection_nom(ligne, tab);
-            op_elem+=2;
+            op_elem++;
         }
         else if(numero == 2){
             printf("Les clients n'ayant pas de code postal sont affiches en premier.");
             op_elem+=tri_selection_cp(ligne, tab);
-            op_elem+=2;
+            op_elem++;
         }
         else if(numero == 3){
             printf("Les clients n'ayant pas de profession sont affiches en premier.");
             op_elem+=tri_selection_profession(ligne, tab);
-            op_elem+=2;
+            op_elem++;
         }
         else if(numero == 4){
             printf("Les clients n'ayant pas de date de naissance sont affiches en dernier.");
             op_elem+=tri_selection_naissance(ligne, tab);
-            op_elem+=2;
+            op_elem++;
         }
         op_elem++;
         for(int i = 0; i<ligne; i++){
@@ -195,13 +194,12 @@ void affichage_client(FILE* annuaire,int ligne, CLIENT tab[taille_tab]){ //emy
             printf("profession : %s\n", tab[i].profession);
             printf("age : %d\n",tab[i].age);
             printf("\n");
-            op_elem+=27;
+            op_elem+=16;
         }
         op_elem++;
     }
     else{ // si le numero ne correspond a aucun tri
         printf("Cette option n'existe pas.");
-        op_elem++;
     }
     op_elem+=9;
     printf("%d operations elementaires",op_elem);
@@ -217,15 +215,15 @@ int tri_selection_nom(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem++;
         strcpy(pp, tab[deb].nom);
         ind = deb;
-        op_elem+=5;
+        op_elem+=4;
         for(int i = deb; i <= fin; i++){
             op_elem+=2;
             if(stricmp(tab[i].nom, pp) < 0){
                 strcpy(pp, tab[i].nom);
                 ind = i;
-                op_elem+=4;
+                op_elem+=3;
             }
-            op_elem+=4;
+            op_elem+=3;
         }
 
         temp = tab[deb];//on echange tout le client et pas juste son nom
@@ -248,15 +246,15 @@ int tri_selection_cp(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem++;
         strcpy(pp, tab[deb].cp);
         ind = deb;
-        op_elem+=5;
+        op_elem+=4;
         for(int i = deb; i <= fin; i++){
             op_elem+=2;
             if(stricmp(tab[i].cp, pp) < 0){
                 strcpy(pp, tab[i].cp);
                 ind = i;
-                op_elem+=4;
+                op_elem+=3;
             }
-            op_elem+=4;
+            op_elem+=3;
         }
 
         temp = tab[deb];//on echange tout le client et pas juste son nom
@@ -278,15 +276,15 @@ int tri_selection_profession(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem++;
         strcpy(pp, tab[deb].profession);
         ind = deb;
-        op_elem+=5;
+        op_elem+=4;
         for(int i = deb; i <= fin; i++){
             op_elem+=2;
             if(stricmp(tab[i].profession, pp) < 0){
                 strcpy(pp, tab[i].profession);
                 ind = i;
-                op_elem+=4;
+                op_elem+=3;
             }
-            op_elem+=4;
+            op_elem+=3;
         }
 
         temp = tab[deb];//on echange tout le client et pas juste son nom
@@ -360,11 +358,12 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire, int ligne, CLIENT tab[taille_
     fgets(mail, 50, stdin);
     retrait_retour_ligne(mail);
 
-    int op_elem = 14;
+    int op_elem = 5;
 
     for(int i=0;i<ligne;i++){
         op_elem+=2;
-        if(strcmp(tel,tab[i].telephone)==0 && (stricmp(prenom,"")==0 || stricmp(prenom,tab[i].prenom)==0) && (stricmp(nom,"")==0 || stricmp(nom,tab[i].nom)==0)&& (stricmp(mail,"")==0 || stricmp(mail,tab[i].adresse_mel)==0)){
+        if(strcmp(tel,tab[i].telephone)==0 && (stricmp(prenom,"")==0 || stricmp(prenom,tab[i].prenom)==0)
+            && (stricmp(nom,"")==0 || stricmp(nom,tab[i].nom)==0)&& (stricmp(mail,"")==0 || stricmp(mail,tab[i].adresse_mel)==0)){
             printf("prenom : %s\n", tab[i].prenom);
             printf("nom : %s\n", tab[i].nom);
             printf("ville : %s\n", tab[i].ville);
@@ -374,13 +373,14 @@ void affichage_nom_prenom_tel_mail(FILE* annuaire, int ligne, CLIENT tab[taille_
             printf("profession : %s\n", tab[i].profession);
             printf("date naissance : %s\n", tab[i].date_naissance);
             printf("\n");
-            op_elem+=25;
+            op_elem+=16;
         }
-        else if(stricmp(tel,tab[i].telephone)==0 && (stricmp(prenom,tab[i].prenom)!=0 || stricmp(nom,tab[i].nom)!=0 || stricmp(mail,tab[i].adresse_mel)!=0)){
+        else if(stricmp(tel,tab[i].telephone)==0 && (stricmp(prenom,tab[i].prenom)!=0
+            || stricmp(nom,tab[i].nom)!=0 || stricmp(mail,tab[i].adresse_mel)!=0)){
             printf("Les informations saisies ne correspondent pas a une personne.");
             op_elem++;
         }
-        op_elem+=47;
+        op_elem+=36;
     }
     op_elem++;
     printf("%d operations elementaires",op_elem);
@@ -395,40 +395,40 @@ void filtre(FILE* annuaire, int ligne, CLIENT tab[taille_tab]){ //selena
     printf("Entrez le critere : ");
     fgets(critere,50,stdin);
     retrait_retour_ligne(critere);
-    int op_elem=7;
+    int op_elem=2;
     if (stricmp(filtre,"nom")==0){
         int pos;
         printf("A quelle position dans le filtre votre motif commence-t-il ? ");
         scanf("%d",&pos);
         filtre_nom(ligne,tab,critere,pos);
-        op_elem+=3;
+        op_elem++;
     }
     else if (stricmp(filtre,"prenom")==0){
         int pos;
         printf("A quelle position dans le filtre votre motif commence-t-il ? ");
         scanf("%d",&pos);
         filtre_prenom(ligne,tab,critere,pos);
-        op_elem+=3;
+        op_elem++;
     }
     else if (stricmp(filtre,"profession")==0){
         int pos;
         printf("A quelle position dans le filtre votre motif commence-t-il ? ");
         scanf("%d",&pos);
         filtre_profession(ligne,tab,critere,pos);
-        op_elem+=3;
+        op_elem++;
     }
     else if (stricmp(filtre,"code postal")==0){
         int pos;
         printf("A quelle position dans le filtre votre motif commence-t-il ? ");
         scanf("%d",&pos);
         filtre_cp(ligne,tab,critere,pos);
-        op_elem+=3;
+        op_elem++;
     }
     else if (stricmp(filtre,"age")==0){
         filtre_age(ligne,tab,critere);
         op_elem++;
     }
-    op_elem+=10;
+    op_elem+=5;
     printf("%d operations elementaires",op_elem);
 }
 
@@ -441,14 +441,14 @@ void filtre_nom(int ligne, CLIENT tab[taille_tab],char critere[50],int position)
         int validation=1;
         char carac_critere[2]={critere[ind_critere]};
         char carac_nom[2]={tab[i].nom[j]};
-        op_elem+=12;
+        op_elem+=10;
         while(carac_critere[0]!='\0'&&carac_nom[0]!='\0'&&validation==1){
             op_elem+=7;
             if(stricmp(carac_critere,carac_nom)!=0){
                 validation=0;
                 op_elem++;
             }
-            op_elem+=2;
+            op_elem++;
             j++;
             ind_critere++;
             carac_critere[0]=critere[ind_critere];
@@ -460,7 +460,7 @@ void filtre_nom(int ligne, CLIENT tab[taille_tab],char critere[50],int position)
             validation=0;
             op_elem++;
         }
-        op_elem+=4;
+        op_elem+=3;
         if (validation==1){
             printf("prenom : %s\n", tab[i].prenom);
             printf("nom : %s\n", tab[i].nom);
@@ -471,7 +471,7 @@ void filtre_nom(int ligne, CLIENT tab[taille_tab],char critere[50],int position)
             printf("profession : %s\n", tab[i].profession);
             printf("date naissance : %s\n", tab[i].date_naissance);
             printf("\n");
-            op_elem+=25;
+            op_elem+=16;
         }
         op_elem++;
     }
@@ -488,14 +488,14 @@ void filtre_prenom(int ligne, CLIENT tab[taille_tab],char critere[50],int positi
         int validation=1;
         char carac_critere[2]={critere[ind_critere]};
         char carac_prenom[2]={tab[i].prenom[j]};
-        op_elem+=12;
+        op_elem+=10;
         while(carac_critere[0]!='\0'&&carac_prenom[0]!='\0'&&validation==1){
             op_elem+=7;
             if(stricmp(carac_critere,carac_prenom)!=0){
                 validation=0;
                 op_elem++;
             }
-            op_elem+=2;
+            op_elem++;
             j++;
             ind_critere++;
             carac_critere[0]=critere[ind_critere];
@@ -507,7 +507,7 @@ void filtre_prenom(int ligne, CLIENT tab[taille_tab],char critere[50],int positi
             validation=0;
             op_elem++;
         }
-        op_elem+=4;
+        op_elem+=3;
         if (validation==1){
             printf("prenom : %s\n", tab[i].prenom);
             printf("nom : %s\n", tab[i].nom);
@@ -518,7 +518,7 @@ void filtre_prenom(int ligne, CLIENT tab[taille_tab],char critere[50],int positi
             printf("profession : %s\n", tab[i].profession);
             printf("date naissance : %s\n", tab[i].date_naissance);
             printf("\n");
-            op_elem+=25;
+            op_elem+=16;
         }
         op_elem++;
     }
@@ -535,14 +535,14 @@ void filtre_profession(int ligne, CLIENT tab[taille_tab],char critere[50],int po
         int validation=1;
         char carac_critere[2]={critere[ind_critere]};
         char carac_profession[2]={tab[i].profession[j]};
-        op_elem+=12;
+        op_elem+=10;
         while(carac_critere[0]!='\0'&&carac_profession[0]!='\0'&&validation==1){
             op_elem+=7;
             if(stricmp(carac_critere,carac_profession)!=0){
                 validation=0;
                 op_elem++;
             }
-            op_elem+=2;
+            op_elem++;
             j++;
             ind_critere++;
             carac_critere[0]=critere[ind_critere];
@@ -554,7 +554,7 @@ void filtre_profession(int ligne, CLIENT tab[taille_tab],char critere[50],int po
             validation=0;
             op_elem++;
         }
-        op_elem+=4;
+        op_elem+=3;
         if (validation==1){
             printf("prenom : %s\n", tab[i].prenom);
             printf("nom : %s\n", tab[i].nom);
@@ -565,7 +565,7 @@ void filtre_profession(int ligne, CLIENT tab[taille_tab],char critere[50],int po
             printf("profession : %s\n", tab[i].profession);
             printf("date naissance : %s\n", tab[i].date_naissance);
             printf("\n");
-            op_elem+=25;
+            op_elem+=16;
         }
         op_elem++;
     }
@@ -582,14 +582,14 @@ void filtre_cp(int ligne, CLIENT tab[taille_tab],char critere[50],int position){
         int validation=1;
         char carac_critere[2]={critere[ind_critere]};
         char carac_cp[2]={tab[i].cp[j]};
-        op_elem+=12;
+        op_elem+=10;
         while(carac_critere[0]!='\0'&&carac_cp[0]!='\0'&&validation==1){
             op_elem+=7;
             if(stricmp(carac_critere,carac_cp)!=0){
                 validation=0;
                 op_elem++;
             }
-            op_elem+=2;
+            op_elem++;
             j++;
             ind_critere++;
             carac_critere[0]=critere[ind_critere];
@@ -601,7 +601,7 @@ void filtre_cp(int ligne, CLIENT tab[taille_tab],char critere[50],int position){
             validation=0;
             op_elem++;
         }
-        op_elem+=4;
+        op_elem+=3;
         if (validation==1){
             printf("prenom : %s\n", tab[i].prenom);
             printf("nom : %s\n", tab[i].nom);
@@ -612,7 +612,7 @@ void filtre_cp(int ligne, CLIENT tab[taille_tab],char critere[50],int position){
             printf("profession : %s\n", tab[i].profession);
             printf("date naissance : %s\n", tab[i].date_naissance);
             printf("\n");
-            op_elem+=25;
+            op_elem+=16;
         }
         op_elem++;
     }
@@ -623,7 +623,7 @@ void filtre_cp(int ligne, CLIENT tab[taille_tab],char critere[50],int position){
 void filtre_age(int ligne, CLIENT tab[taille_tab],char critere[50]){ //selena
     int critere_age;
     sscanf(critere,"%d",&critere_age);
-    int op_elem = 2;
+    int op_elem = 1;
     for(int i=0;i<taille_tab;i++){
         op_elem+=2;
         int validation=1;
@@ -643,7 +643,7 @@ void filtre_age(int ligne, CLIENT tab[taille_tab],char critere[50]){ //selena
             printf("profession : %s\n", tab[i].profession);
             printf("date naissance : %s\n", tab[i].date_naissance);
             printf("\n");
-            op_elem+=25;
+            op_elem+=16;
         }
         op_elem++;
     }
@@ -671,9 +671,9 @@ void affiche_manquants(FILE* annuaire, int ligne, CLIENT tab[taille_tab]){ //emy
             printf("profession : %s\n", tab[i].profession);
             printf("date naissance : %s\n", tab[i].date_naissance);
             printf("\n");
-            op_elem+=26;
+            op_elem+=17;
         }
-        op_elem+=39;
+        op_elem+=31;
     }
     op_elem++;
 
