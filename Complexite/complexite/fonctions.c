@@ -169,17 +169,17 @@ void affichage_client(FILE* annuaire,int ligne, CLIENT tab[taille_tab]){ //emy
         }
         else if(numero == 2){
             printf("Les clients n'ayant pas de code postal sont affiches en premier.");
-            tri_selection_cp(ligne, tab);
+            op_elem+=tri_selection_cp(ligne, tab);
             op_elem+=2;
         }
         else if(numero == 3){
             printf("Les clients n'ayant pas de profession sont affiches en premier.");
-            tri_selection_profession(ligne, tab);
+            op_elem+=tri_selection_profession(ligne, tab);
             op_elem+=2;
         }
         else if(numero == 4){
             printf("Les clients n'ayant pas de date de naissance sont affiches en dernier.");
-            tri_selection_naissance(ligne, tab);
+            op_elem+=tri_selection_naissance(ligne, tab);
             op_elem+=2;
         }
         op_elem++;
@@ -236,10 +236,9 @@ int tri_selection_nom(int ligne, CLIENT tab[taille_tab]){ //emy
     }
     op_elem++;
     return op_elem;
-    //printf("%d + ",op_elem);
 }
 
-void tri_selection_cp(int ligne, CLIENT tab[taille_tab]){ //emy
+int tri_selection_cp(int ligne, CLIENT tab[taille_tab]){ //emy
     int deb = 0, fin = ligne - 1, ind;
     int op_elem = 3;
     char pp[50];
@@ -267,10 +266,9 @@ void tri_selection_cp(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem+=8;
     }
     op_elem++;
-    printf("%d + ",op_elem);
 }
 
-void tri_selection_profession(int ligne, CLIENT tab[taille_tab]){ //emy
+int tri_selection_profession(int ligne, CLIENT tab[taille_tab]){ //emy
     int deb = 0, fin = ligne - 1, ind;
     int op_elem = 3;
     char pp[50];
@@ -298,10 +296,9 @@ void tri_selection_profession(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem+=8;
     }
     op_elem++;
-    printf("%d + ",op_elem);
 }
 
-void tri_selection_naissance(int ligne, CLIENT tab[taille_tab]){ //emy
+int tri_selection_naissance(int ligne, CLIENT tab[taille_tab]){ //emy
     int deb = 0, fin = ligne - 1, ind, pg, date; //la date la plus grande correspond a la personne la plus petite
     int op_elem = 3;
     CLIENT temp;
@@ -330,7 +327,6 @@ void tri_selection_naissance(int ligne, CLIENT tab[taille_tab]){ //emy
         op_elem+=8;
     }
     op_elem++;
-    printf("%d + ",op_elem);
 }
 
 int convertir_date(char* date){
