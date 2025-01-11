@@ -29,7 +29,7 @@ int main(){
         printf("3. Sauvegarder le fichier.\n");
         printf("\n");
         printf("Saisissez le numero correspondant a votre choix : \n");
-        scanf("%d", &choix); //tester qu'il s'agit bien d'un entier
+        scanf("%d", &choix);
 
         switch(choix){ //tests du choix
         case 0: //si l'utilisateur decide de quitter
