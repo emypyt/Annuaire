@@ -31,9 +31,6 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
-		<Unit filename="../Boite_noire/Test_boite_noire.c">
-			<Option compilerVar="CC" />
-		</Unit>
 		<Unit filename="fonctions.c">
 			<Option compilerVar="CC" />
 		</Unit>
