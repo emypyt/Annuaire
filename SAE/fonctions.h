@@ -194,7 +194,6 @@ void affiche_manquants(FILE* annuaire, int ligne, CLIENT tab[taille_tab]); //emy
  * @post : met a jour l'annuaire suivant le contenu du tableau
  */
 void sauvegarde(FILE* annuaire,int ligne, CLIENT tab[taille_tab]); //selena
-
 /**
  * @param[in] : annuaire : FILE*
  *              ligne : int
